@@ -1,0 +1,149 @@
+{% extends 'base_informacoescadastro.html' %}
+{% load static %}
+
+{% block informacoescadastro%}
+
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 mb-20">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<h1 class="text-5xl md:text-6xl font-headline font-extrabold text-primary leading-tight tracking-tighter">
+                        Anuncie seu imóvel com segurança
+                    </h1>
+<p class="text-lg text-on-surface-variant max-w-xl">
+                        Descubra como a Renter transforma a jornada de anunciar seu patrimônio em um processo transparente, rápido e totalmente editorial.
+                    </p>
+<div class="pt-4">
+<a href="{% url 'cadastroimoveis' %}"
+   class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-10 py-4 rounded-md font-headline font-bold text-lg shadow-lg active:scale-95 transition-all inline-block text-center">
+    Começar Cadastro
+</a>
+</div>
+</div>
+<div class="relative h-[500px] rounded-xl overflow-hidden shadow-2xl">
+<img alt="Cozy Modern Home Interior" class="w-full h-full object-cover" data-alt="Cozy, modern residential apartment with warm lighting and wood accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgEvBbIR4UyzFehbGIK-V1UqnkYQq9KRFfpCJ1P2uS-OVCFeEbmLMTGrfwo8ZuFFXBHNB8s68U367nnC_-z27kVVpfR_gPRUVrXrk0o3Zjyu-K-McehFaI9nN_rO_VId-6GPkSP2YCgQxZjbVFvgb1ssuYi5nqmNkErK9C7FBydrupbJsJ0KwOp4dcklssleL71SlCdkqSjTbV7Mglk1HvYqRv38C00IySYFw-jA9HKA6SXtdZwZ37K40hA7J6iY1-1RkA2g6Ys_1I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="bg-surface-container-low py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="mb-16 text-center max-w-2xl mx-auto">
+<h2 class="text-3xl font-headline font-bold text-primary mb-4">Como anunciar na Renter</h2>
+<div class="h-1 w-20 bg-secondary mx-auto mb-6"></div>
+<p class="text-on-surface-variant italic">Três passos simples para colocar seu imóvel na vitrine da maior plataforma digital estate do país.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl relative overflow-hidden group hover:shadow-xl transition-all border-l-4 border-primary">
+<span class="text-7xl font-headline font-black text-surface-container absolute -right-4 -bottom-4 opacity-50 group-hover:text-primary-fixed-dim transition-colors">01</span>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="edit_note">edit_note</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-3">Prepare as informações</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                                Reúna os detalhes técnicos do seu imóvel: metragem, número de quartos, diferenciais e localização exata.
+                            </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl relative overflow-hidden group hover:shadow-xl transition-all border-l-4 border-secondary">
+<span class="text-7xl font-headline font-black text-surface-container absolute -right-4 -bottom-4 opacity-50 group-hover:text-secondary-fixed-dim transition-colors">02</span>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl text-secondary mb-6" data-icon="cloud_upload">cloud_upload</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-3">Envie os documentos</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                                Nossa plataforma utiliza criptografia de ponta para validar sua identidade e a documentação do imóvel com segurança.
+                            </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl relative overflow-hidden group hover:shadow-xl transition-all border-l-4 border-primary">
+<span class="text-7xl font-headline font-black text-surface-container absolute -right-4 -bottom-4 opacity-50 group-hover:text-primary-fixed-dim transition-colors">03</span>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="text-xl font-headline font-bold text-primary mb-3">Publique o anúncio</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                                Pronto! Seu imóvel agora faz parte do nosso acervo editorial e está pronto para receber propostas qualificadas.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- What You'll Need Section -->
+<section class="py-24 max-w-7xl mx-auto px-6">
+<div class="flex flex-col lg:flex-row gap-20 items-start">
+<div class="lg:w-1/3">
+<h2 class="text-4xl font-headline font-extrabold text-primary mb-6 leading-tight">O que você vai precisar</h2>
+<p class="text-on-surface-variant mb-8">
+                        Para garantir a qualidade editorial da nossa vitrine, solicitamos alguns itens essenciais antes de começar.
+                    </p>
+<div class="bg-secondary-container/20 p-6 rounded-lg">
+<p class="text-on-secondary-container text-sm font-medium">
+<span class="material-symbols-outlined align-middle mr-2" data-icon="info" style="font-variation-settings: 'FILL' 1;">info</span>
+                            Todos os dados são protegidos pela LGPD.
+                        </p>
+</div>
+</div>
+<div class="lg:w-2/3 grid sm:grid-cols-2 gap-x-12 gap-y-12">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-primary mb-2">Fotos de alta qualidade</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Imagens nítidas que destaquem os pontos fortes e a arquitetura do espaço.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="apartment">apartment</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-primary mb-2">Dados do imóvel</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Área total, número de quartos, suítes, vagas de garagem e diferenciais técnicos.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-primary mb-2">Documentos comprobatórios</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Matrícula atualizada ou Escritura que comprove a legalidade do imóvel.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-primary mb-2">Documentos pessoais</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">RG/CPF ou CNH dos proprietários para validação de segurança da conta.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="max-w-5xl mx-auto px-6 mb-20">
+<div class="bg-primary p-12 rounded-3xl text-center relative overflow-hidden shadow-xl">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-90"></div>
+<div class="relative z-10 space-y-8">
+<h2 class="text-3xl md:text-4xl font-headline font-bold text-on-primary">Tudo pronto para valorizar seu imóvel?</h2>
+<p class="text-on-primary-container text-lg max-w-2xl mx-auto">
+                        Junte-se a milhares de proprietários que já confiam na Renter para gerenciar seu patrimônio digital.
+                    </p>
+<a href="{% url 'cadastroimoveis' %}"
+   class="bg-secondary text-on-secondary px-12 py-5 rounded-md font-headline font-bold text-xl hover:bg-on-secondary-container transition-all active:scale-95 inline-block text-center">
+    Começar Cadastro Agora
+</a>
+
+
+</div>
+</div>
+</section>
+
+
+{% endblock %}

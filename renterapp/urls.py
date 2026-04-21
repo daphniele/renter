@@ -21,5 +21,7 @@ from siterenter.views import index
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(arg='siterenter.urls')),
+    path('', include(arg='imoveis.urls')),
+
 
 ]

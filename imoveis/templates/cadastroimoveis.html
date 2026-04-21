@@ -1,0 +1,186 @@
+{% extends 'base_cadastroimoveis.html' %}
+{% load static %}
+
+{% block cadastro_imoveis%}
+
+<div class="mb-12">
+    <h1 class="font-headline text-4xl md:text-5xl font-extrabold tracking-tight text-primary mb-4">
+        Cadastre seu Imóvel
+    </h1>
+    <p class="text-on-surface-variant text-lg max-w-2xl">
+        Complete as informações abaixo para publicar seu anúncio na Renter e alcançar milhares de interessados.
+    </p>
+</div>
+
+<form class="space-y-12">
+<!-- Informações Básicas -->
+<section class="bg-surface-container-low p-8 md:p-12 rounded-xl">
+<h2 class="font-headline text-2xl font-bold text-primary mb-8">Informações Básicas</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="md:col-span-2">
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Título do imóvel</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Ex: Apartamento Moderno no Centro com Vista para o Parque" type="text"/>
+</div>
+<div class="md:col-span-2">
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Descrição</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Descreva os diferenciais, acabamentos e arredores..." rows="4"></textarea>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Tipo de Imóvel</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all">
+<option>Apartamento</option>
+<option>Casa</option>
+<option>Kitnet</option>
+<option>Quarto</option>
+<option>Loft</option>
+<option>Studio</option>
+<option>Sobrado</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Preços -->
+<section class="bg-surface-container-low p-8 md:p-12 rounded-xl">
+<h2 class="font-headline text-2xl font-bold text-primary mb-8">Preços</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Aluguel Mensal (R$)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" placeholder="0,00" type="number"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Condomínio (R$)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" placeholder="0,00" type="number"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">IPTU (R$)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" placeholder="0,00" type="number"/>
+</div>
+</div>
+</section>
+<!-- Características -->
+<section class="bg-surface-container-low p-8 md:p-12 rounded-xl">
+<h2 class="font-headline text-2xl font-bold text-primary mb-8">Características</h2>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Área (m²)</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" type="number"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Quartos</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" type="number"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Suítes</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" type="number"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Banheiros</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" type="number"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2">Vagas</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" type="number"/>
+</div>
+</div>
+</section>
+<!-- Comodidades -->
+<section class="bg-surface-container-low p-8 md:p-12 rounded-xl">
+<h2 class="font-headline text-2xl font-bold text-primary mb-8">Comodidades</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-none bg-surface-container-lowest text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-secondary transition-colors">Wi-Fi</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-none bg-surface-container-lowest text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-secondary transition-colors">Academia</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-none bg-surface-container-lowest text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-secondary transition-colors">Piscina</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-none bg-surface-container-lowest text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-secondary transition-colors">Pet Friendly</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-none bg-surface-container-lowest text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-secondary transition-colors">Ar Condicionado</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-none bg-surface-container-lowest text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-secondary transition-colors">Mobiliado</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-none bg-surface-container-lowest text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-secondary transition-colors">Churrasqueira</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-none bg-surface-container-lowest text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-on-surface-variant group-hover:text-secondary transition-colors">Varanda</span>
+</label>
+</div>
+</section>
+<!-- Localização -->
+<section class="bg-surface-container-low p-8 md:p-12 rounded-xl">
+<h2 class="font-headline text-2xl font-bold text-primary mb-8">Localização</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="md:col-span-2">
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Endereço Completo</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Rua, número, complemento" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Bairro (Chapecó - SC)</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-lg p-4 shadow-sm focus:ring-2 focus:ring-primary/40 transition-all">
+<option>Centro</option>
+<option>Santa Maria</option>
+<option>Efapi</option>
+<option>Bela Vista</option>
+<option>Jardim Itália</option>
+<option>Passo dos Fortes</option>
+<option>Maria Goretti</option>
+</select>
+</div>
+<div class="h-48 bg-surface-container-high rounded-xl overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-50" data-alt="stylized map of a residential area with clean lines and soft grey and blue tones showing streets and blocks" data-location="Chapecó, SC" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQYeGF7Y24Pbp3jnNbzeG6cEQBCnUfgElprWwpcyOvYeWYV7F53aVMPUN6-f-4lYp681ByoE8aFO8t26iL1HPzHXB2wC0uGaNoOOvNK4Q-zX_YhoFZk6VlFqg8KCBjUPgzGW5nne_oxFjO6YfTxneRjZhSK_c_TxXxQVDDMFW7ArSmOIRYScswMQ2_kr9LLZA5wY0xIBRWSQsCGSwDBRPjQSh_-rf4PYKFVsCm8I_gMumKzDBU_iRykqhm_j29yrrL-pygPLbk1XHJ"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Fotos -->
+<section class="bg-surface-container-low p-8 md:p-12 rounded-xl">
+<h2 class="font-headline text-2xl font-bold text-primary mb-8">Fotos do Imóvel</h2>
+<div class="border-2 border-dashed border-outline-variant rounded-2xl p-12 flex flex-col items-center justify-center text-center bg-surface-container-lowest hover:border-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-outline mb-4">add_a_photo</span>
+<p class="text-on-surface font-semibold mb-1">Arraste suas fotos aqui ou clique para selecionar</p>
+<p class="text-on-surface-variant text-sm">Envie pelo menos 5 fotos para um melhor engajamento. (JPG, PNG até 10MB)</p>
+</div>
+</section>
+<!-- Verificação de Propriedade -->
+<section class="bg-surface-container-low p-8 md:p-12 rounded-xl border-l-4 border-secondary">
+<div class="flex items-start gap-4 mb-8">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div>
+<h2 class="font-headline text-2xl font-bold text-primary">Verificação de Propriedade</h2>
+<p class="text-on-surface-variant mt-2">Para sua segurança e dos locatários, faça o upload de um documento que comprove a propriedade do imóvel (Ex: Matrícula, Escritura ou Contrato de Compra e Venda).</p>
+</div>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-2xl p-8 flex flex-col items-center justify-center text-center bg-surface-container-lowest hover:border-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-4xl text-secondary mb-3">upload_file</span>
+<p class="text-on-surface font-semibold mb-1">Upload do Documento de Propriedade</p>
+<p class="text-on-surface-variant text-sm">Apenas PDF ou Imagem. Este documento será mantido em sigilo.</p>
+</div>
+</section>
+<div class="flex flex-col md:flex-row items-center justify-between gap-6 pt-6">
+<p class="text-sm text-on-surface-variant max-w-md">Ao clicar em publicar, você concorda com nossos termos de serviço e políticas de privacidade de dados.</p>
+<button class="w-full md:w-auto bg-gradient-to-br from-primary to-primary-container text-white px-12 py-5 rounded-md font-bold text-lg shadow-lg hover:opacity-90 transition-all flex items-center justify-center gap-3" type="submit">
+                    Publicar Anúncio
+                    <span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</form>
+
+{% endblock %}
+
