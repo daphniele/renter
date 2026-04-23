@@ -1,10 +1,9 @@
 from django.shortcuts import render
 
-# Create your views here.
 
 def cadastroimoveis(request):
-    return render (request, 'cadastroimoveis.html')
+    return render(request, 'imoveis/cadastroimoveis.html')
+
 
 def informacoescadastro(request):
-    return render (request, 'informacoescadastro.html')
-
+    return render(request, 'imoveis/informacoescadastro.html')
