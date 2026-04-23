@@ -1,6 +1,7 @@
 // preparar o ambiente
 
 uv sync
+npm install
 
 // rodar docker
 
@@ -15,6 +16,11 @@ uv run django-admin startproject [nome-do-projeto] .
 // rodar projeto
 
 uv run python manage.py runserver
+npm run build:css
+
+// durante desenvolvimento do front, deixe o watcher do tailwind rodando
+
+npm run dev:css
 
 // configure as variaveis no arquivo .env antes de rodar
 
