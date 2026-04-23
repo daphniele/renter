@@ -1,15 +1,16 @@
-
-version: '3.8'
-
 services:
   db:
     image: mongo:4.4
     container_name: mongodb_renter
     restart: always
+    env_file:
+      - .env
     environment:
-      - MONGO_INITDB_DATABASE=renter_db
+      - MONGO_INITDB_ROOT_USERNAME=${DB_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${DB_PASSWORD}
+      - MONGO_INITDB_DATABASE=${DB_NAME}
     ports:
-      - "27017:27017"
+      - "27018:27017"
     networks:
       - django-network
     volumes:
@@ -19,14 +20,15 @@ services:
     build: .
     container_name: django_app
     command: python manage.py runserver 0.0.0.0:8000
+    env_file:
+      - .env
     volumes:
       - .:/code
     ports:
       - "8000:8000"
     environment:
-      - DEBUG=1
-      - DB_NAME=renter_db
       - DB_HOST=db
+      - DB_PORT=27017
     depends_on:
       - db
     networks:

@@ -1,0 +1,113 @@
+version = 1
+revision = 3
+requires-python = "==3.9.*"
+
+[[package]]
+name = "asgiref"
+version = "3.11.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/63/40/f03da1264ae8f7cfdbf9146542e5e7e8100a4c66ab48e791df9a03d3f6c0/asgiref-3.11.1.tar.gz", hash = "sha256:5f184dc43b7e763efe848065441eac62229c9f7b0475f41f80e207a114eda4ce", size = 38550, upload-time = "2026-02-03T13:30:14.33Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5c/0a/a72d10ed65068e115044937873362e6e32fab1b7dce0046aeb224682c989/asgiref-3.11.1-py3-none-any.whl", hash = "sha256:e8667a091e69529631969fd45dc268fa79b99c92c5fcdda727757e52146ec133", size = 24345, upload-time = "2026-02-03T13:30:13.039Z" },
+]
+
+[[package]]
+name = "django"
+version = "3.1.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asgiref" },
+    { name = "pytz" },
+    { name = "sqlparse" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/19/c9/d51f1ddf9afc15f0567e7493e741b0ba283d5240ef1d2f1a1a76e0839ed3/Django-3.1.4.tar.gz", hash = "sha256:edb10b5c45e7e9c0fb1dc00b76ec7449aca258a39ffd613dbd078c51d19c9f03", size = 9392125, upload-time = "2020-12-01T06:03:38.76Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/08/c7/7ce40e5a5cb47ede081b9fa8a3dd93d101c884882ae34927967b0792f5fb/Django-3.1.4-py3-none-any.whl", hash = "sha256:5c866205f15e7a7123f1eec6ab939d22d5bde1416635cab259684af66d8e48a2", size = 7833976, upload-time = "2020-12-01T06:03:32.688Z" },
+]
+
+[[package]]
+name = "djongo"
+version = "1.3.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+    { name = "pymongo" },
+    { name = "sqlparse" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/51/99/efabf5ef29185ffb701d31d1b898c35a8186e3d3d8543dcc90dcb96e6f26/djongo-1.3.6.tar.gz", hash = "sha256:2250d484d4b4025661c139162bafd359eabaffd0deeba18debc59df78a325dc7", size = 331614, upload-time = "2021-06-01T16:02:10.055Z" }
+
+[[package]]
+name = "pymongo"
+version = "3.12.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/5f/95/de771196bfc9449097e2d03aedc117d0f7a67a93be7e69b34d7b5e3e9bb0/pymongo-3.12.1.tar.gz", hash = "sha256:704879b6a54c45ad76cea7c6789c1ae7185050acea7afd15b58318fa1932ed45", size = 820592, upload-time = "2021-10-19T20:27:05.138Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/01/ee/79c8ad172623e0635fbfd44443a347feab5d13f9e7e3398c60c3f48102e2/pymongo-3.12.1-cp39-cp39-macosx_10_9_x86_64.whl", hash = "sha256:db3efec9dcecd96555d752215797816da40315d61878f90ca39c8e269791bf17", size = 395241, upload-time = "2021-10-19T20:24:19.784Z" },
+    { url = "https://files.pythonhosted.org/packages/45/4e/f93ee2573240f3d639bef57d4d5dd42ac06ace9eeb3123a8cd63384bd73c/pymongo-3.12.1-cp39-cp39-manylinux1_i686.whl", hash = "sha256:bfd073fea04061019a103a288847846b5ef40dfa2f73b940ed61e399ca95314f", size = 525986, upload-time = "2021-10-19T20:24:28.283Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/c5/c1808bbf3007ffba0db043a1229e45b3627a5954f9d8b214e3f2d9e1999c/pymongo-3.12.1-cp39-cp39-manylinux1_x86_64.whl", hash = "sha256:5067c04d3b19c820faac6342854d887ade58e8d38c3db79b68c2a102bbb100e7", size = 514982, upload-time = "2021-10-19T20:24:35.522Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/81/cb32ba31bdd672e74901b4648ddbbb1f81eb539e7de8f523def9291f82a2/pymongo-3.12.1-cp39-cp39-manylinux2014_aarch64.whl", hash = "sha256:1c4e51a3b69789b6f468a8e881a13f2d1e8f5e99e41f80fd44845e6ec0f701e1", size = 532689, upload-time = "2021-10-19T20:24:43.125Z" },
+    { url = "https://files.pythonhosted.org/packages/81/71/c0b1764a9ba6e2d78a15cd2c15090fdb99275914d1bb1626257e1751c559/pymongo-3.12.1-cp39-cp39-manylinux2014_i686.whl", hash = "sha256:2fa101bb23619120673899694a65b094364269e597f551a87c4bdae3a474d726", size = 525988, upload-time = "2021-10-19T20:24:50.736Z" },
+    { url = "https://files.pythonhosted.org/packages/86/b2/5282e02baba2faa75f55bb80365e22db023d6f2d348e7a855ff728f4ac11/pymongo-3.12.1-cp39-cp39-manylinux2014_ppc64le.whl", hash = "sha256:eb65ec0255a0fccc47c87d44e505ef5180bfd71690bd5f84161b1f23949fb209", size = 540565, upload-time = "2021-10-19T20:25:00.087Z" },
+    { url = "https://files.pythonhosted.org/packages/03/27/119f3b98535d3e78c1c42dc0110e2171789b8f4228fd842e55acfd438a5a/pymongo-3.12.1-cp39-cp39-manylinux2014_s390x.whl", hash = "sha256:ed751a20840a31242e7bea566fcf93ba75bc11b33afe2777bbf46069c1af5094", size = 535639, upload-time = "2021-10-19T20:25:09.117Z" },
+    { url = "https://files.pythonhosted.org/packages/30/74/ecfe4570ef644b6de30bac0f058554431769c2993b2915d602fb36a828e6/pymongo-3.12.1-cp39-cp39-manylinux2014_x86_64.whl", hash = "sha256:17238115e6d37f5423b046cb829f1ca02c4ea7edb163f5b8b88e0c975dc3fec9", size = 532756, upload-time = "2021-10-19T20:25:16.449Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/3a/361095635b308fc43316bc342b81110463ce2e213b2c6ff5273a6319dae6/pymongo-3.12.1-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:2fda3b3fb5c0d159195ab834b322a23808f1b059bcc7e475765abeddee6a2529", size = 516542, upload-time = "2021-10-19T20:25:24.06Z" },
+    { url = "https://files.pythonhosted.org/packages/42/6c/8d699a8a5349a50d7feae89ae0c4cdac9c10e9f9ba5ad7eca1de1e471a0a/pymongo-3.12.1-cp39-cp39-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:6235bf2157aa46e53568ed79b70603aa8874baa202d5d1de82fa0eb917696e73", size = 524417, upload-time = "2021-10-19T20:25:33.836Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/78/f5a4b22b5ff8d81b3b26bbe7f92192886aeeecc50d926606e3df943bdd0e/pymongo-3.12.1-cp39-cp39-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:e5d6428b8b422ba5205140e8be11722fa7292a0bedaa8bc80fb34c92eb19ba45", size = 520951, upload-time = "2021-10-19T20:25:42.61Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/c5/e2ca665d150fd670dc65a46033d2f29473331fa7c22132c7738e91a99867/pymongo-3.12.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:b1e6d1cf4bd6552b5f519432cce1530c09e6b0aab98d44803b991f7e880bd332", size = 516176, upload-time = "2021-10-19T20:25:51.901Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/ac/e41cebd481123386a2d94e6ae5d211b41bd72f7989464e216aa82a35f09f/pymongo-3.12.1-cp39-cp39-manylinux_2_5_i686.manylinux1_i686.manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:287c2a0063267c1458c4ddf528b44063ce7f376a6436eea5bccd7f625bbc3b5e", size = 507615, upload-time = "2021-10-19T20:26:02.295Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/8a/66754f4276694ce797c8c16dd6b87c9d3d58df3950bfafba7d754bd85b42/pymongo-3.12.1-cp39-cp39-manylinux_2_5_i686.manylinux1_i686.whl", hash = "sha256:4a2d73a9281faefb273a5448f6d25f44ebd311ada9eb79b6801ae890508fe231", size = 499867, upload-time = "2021-10-19T20:26:11.532Z" },
+    { url = "https://files.pythonhosted.org/packages/50/00/633aeaf48cc87651e4e3da1eaf0034cc6b06adcc357f9a174bf1082e22e6/pymongo-3.12.1-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.whl", hash = "sha256:6f07888e3b73c0dfa46f12d098760494f5f23fd66923a6615edfe486e6a7649c", size = 515499, upload-time = "2021-10-19T20:26:21.488Z" },
+    { url = "https://files.pythonhosted.org/packages/72/0a/7c3a9748da8da8ac98f1eaea33b0cd03c4d8846ad9bc3f84cb251e9529e0/pymongo-3.12.1-cp39-cp39-win32.whl", hash = "sha256:77dddf596fb065de29fb39992fbc81301f7fd0003be649b7fa7448c77ca53bed", size = 392746, upload-time = "2021-10-19T20:26:31.699Z" },
+    { url = "https://files.pythonhosted.org/packages/be/b6/c3317723a1945e3602d2b027c86a5e84fda8c4ab2be9e8de42b62ec37399/pymongo-3.12.1-cp39-cp39-win_amd64.whl", hash = "sha256:979e34db4f3dc5710c18db437aaf282f691092b352e708cb2afd4df287698c76", size = 398243, upload-time = "2021-10-19T20:26:42.578Z" },
+]
+
+[[package]]
+name = "pytz"
+version = "2020.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/07/448a8887c7195450604dfc0305d80d74324c36ee18ed997664051d4bffe3/pytz-2020.4.tar.gz", hash = "sha256:3e6b7dd2d1e0a59084bcee14a17af60c5c562cdc16d828e8eba2e683d3a7e268", size = 310941, upload-time = "2020-11-02T05:25:58.856Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/12/f8/ff09af6ff61a3efaad5f61ba5facdf17e7722c4393f7d8a66674d2dbd29f/pytz-2020.4-py2.py3-none-any.whl", hash = "sha256:5c55e189b682d420be27c6995ba6edce0c0a77dd67bfbe2ae6607134d5851ffd", size = 509023, upload-time = "2020-11-02T05:25:55.217Z" },
+]
+
+[[package]]
+name = "renter"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "django" },
+    { name = "djongo" },
+    { name = "pymongo" },
+    { name = "pytz" },
+    { name = "sqlparse" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "django", specifier = "==3.1.4" },
+    { name = "djongo", specifier = "==1.3.6" },
+    { name = "pymongo", specifier = "==3.12.1" },
+    { name = "pytz", specifier = "==2020.4" },
+    { name = "sqlparse", specifier = "==0.2.4" },
+]
+
+[[package]]
+name = "sqlparse"
+version = "0.2.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/3c/2ad76ba49f9e3d88d2b58e135b7821d93741856d1fe49970171f73529303/sqlparse-0.2.4.tar.gz", hash = "sha256:ce028444cfab83be538752a2ffdb56bc417b7784ff35bb9a3062413717807dec", size = 61614, upload-time = "2017-09-27T07:09:37.934Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/65/85/20bdd72f4537cf2c4d5d005368d502b2f464ede22982e724a82c86268eda/sqlparse-0.2.4-py2.py3-none-any.whl", hash = "sha256:d9cf190f51cbb26da0412247dfe4fb5f4098edb73db84e02f9fc21fdca31fed4", size = 38655, upload-time = "2017-09-27T07:09:49.928Z" },
+]
+
+[[package]]
+name = "typing-extensions"
+version = "4.15.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/72/94/1a15dd82efb362ac84269196e94cf00f187f7ed21c242792a923cdb1c61f/typing_extensions-4.15.0.tar.gz", hash = "sha256:0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466", size = 109391, upload-time = "2025-08-25T13:49:26.313Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl", hash = "sha256:f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548", size = 44614, upload-time = "2025-08-25T13:49:24.86Z" },
+]

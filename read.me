@@ -1,25 +1,30 @@
-// prepapar o ambiente
+// preparar o ambiente
 
-uv venv --python 3.9
-
-source .venv/bin/activate
-
-uv pip install -r requirements.txt
+uv sync
 
 // rodar docker
 
-docker-compose up --build
+docker compose up --build
 
 
 // criar novo projeto 
 
-django-admin startproject [nome-do-projeto] .
+uv run django-admin startproject [nome-do-projeto] .
 
 
 // rodar projeto
 
-python manage.py runserver
+uv run python manage.py runserver
+
+// configure as variaveis no arquivo .env antes de rodar
+
+DB_NAME=renter_db
+DB_HOST=localhost
+DB_PORT=27017
+DB_USERNAME=
+DB_PASSWORD=
+DB_AUTH_SOURCE=
 
 // criar apps
 
-django-admin startapp [nome-do-app]
+uv run django-admin startapp [nome-do-app]

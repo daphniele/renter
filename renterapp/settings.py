@@ -12,22 +12,53 @@ https://docs.djangoproject.com/en/3.1/ref/settings/
 
 from pathlib import Path
 import os
+from django.core.exceptions import ImproperlyConfigured
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
+def _load_env_file(env_path):
+    if not env_path.exists():
+        return
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'o(()vn96-#zu5qzo=aepb=0m$3dj7p&l#m!z+30li896!4os%e'
+    for raw_line in env_path.read_text().splitlines():
+        line = raw_line.strip()
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+        if not line or line.startswith('#') or '=' not in line:
+            continue
 
-ALLOWED_HOSTS = []
+        key, value = line.split('=', 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+
+        os.environ.setdefault(key, value)
+
+
+def _env_bool(name, default=False):
+    return os.getenv(name, str(default)).strip().lower() in {'1', 'true', 'yes', 'on'}
+
+
+def _required_env(name):
+    value = os.getenv(name)
+    if value:
+        return value
+    raise ImproperlyConfigured(f'{name} environment variable is required.')
+
+
+_load_env_file(BASE_DIR / '.env')
+
+
+SECRET_KEY = _required_env('SECRET_KEY')
+
+DEBUG = _env_bool('DEBUG', True)
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('ALLOWED_HOSTS', '').split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -79,16 +110,38 @@ WSGI_APPLICATION = 'renterapp.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.1/ref/settings/#databases
 
-import os
+
+def _get_mongo_client_options():
+    mongo_uri = os.getenv('DB_URI') or os.getenv('MONGO_URI')
+    client_options = {}
+
+    if mongo_uri:
+        client_options['host'] = mongo_uri
+    else:
+        client_options['host'] = os.getenv('DB_HOST', 'localhost')
+        client_options['port'] = int(os.getenv('DB_PORT', '27017'))
+
+    db_username = os.getenv('DB_USERNAME') or os.getenv('DB_USER')
+    db_password = os.getenv('DB_PASSWORD')
+    db_auth_source = os.getenv('DB_AUTH_SOURCE')
+    db_auth_mechanism = os.getenv('DB_AUTH_MECHANISM')
+
+    if db_username and db_password:
+        client_options['username'] = db_username
+        client_options['password'] = db_password
+        if db_auth_source:
+            client_options['authSource'] = db_auth_source
+        if db_auth_mechanism:
+            client_options['authMechanism'] = db_auth_mechanism
+
+    return client_options
+
 
 DATABASES = {
     'default': {
         'ENGINE': 'djongo',
         'NAME': os.getenv('DB_NAME', 'renter_db'),
-        'CLIENT': {
-            'host': os.getenv('DB_HOST', 'localhost'),
-            'port': 27017,
-        }
+        'CLIENT': _get_mongo_client_options(),
     }
 }
 
@@ -115,7 +168,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/3.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'pt-br'
 
 TIME_ZONE = 'UTC'
 
