@@ -137,12 +137,25 @@ def _get_mongo_client_options():
     return client_options
 
 
+def _get_postgres_database():
+    return {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('POSTGRES_DB', 'renter_relational'),
+        'USER': os.getenv('POSTGRES_USER', 'postgres'),
+        'PASSWORD': os.getenv('POSTGRES_PASSWORD', 'postgres'),
+        'HOST': os.getenv('POSTGRES_HOST', 'localhost'),
+        'PORT': os.getenv('POSTGRES_PORT', '5432'),
+        'CONN_MAX_AGE': int(os.getenv('POSTGRES_CONN_MAX_AGE', '60')),
+    }
+
+
 DATABASES = {
     'default': {
         'ENGINE': 'djongo',
         'NAME': os.getenv('DB_NAME', 'renter_db'),
         'CLIENT': _get_mongo_client_options(),
-    }
+    },
+    'relational': _get_postgres_database(),
 }
 
 

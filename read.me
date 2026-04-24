@@ -30,7 +30,20 @@ DB_PORT=27017
 DB_USERNAME=
 DB_PASSWORD=
 DB_AUTH_SOURCE=
+POSTGRES_DB=renter_relational
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5433
 
 // criar apps
 
 uv run django-admin startapp [nome-do-app]
+
+
+// banco relacional
+
+// o Mongo continua como banco default
+// o Postgres fica disponivel no alias "relational" dentro do Django
+
+uv run python manage.py migrate --database=relational

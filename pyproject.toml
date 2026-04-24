@@ -6,6 +6,7 @@ requires-python = ">=3.9,<3.10"
 dependencies = [
     "django==3.1.4",
     "djongo==1.3.6",
+    "psycopg2-binary==2.9.9",
     "pymongo==3.12.1",
     "pytz==2020.4",
     "sqlparse==0.2.4",
