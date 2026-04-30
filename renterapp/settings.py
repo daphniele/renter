@@ -150,13 +150,23 @@ def _get_postgres_database():
 
 
 DATABASES = {
-    'default': {
+    'default': _get_postgres_database(),
+    'mongodb': {
         'ENGINE': 'djongo',
         'NAME': os.getenv('DB_NAME', 'renter_db'),
         'CLIENT': _get_mongo_client_options(),
     },
-    'relational': _get_postgres_database(),
 }
+
+AUTH_USER_MODEL = 'usuarios.Usuario'
+
+AUTHENTICATION_BACKENDS = [
+    'usuarios.auth_backends.EmailBackend',
+]
+
+LOGIN_URL = 'usuarios:entrar'
+LOGIN_REDIRECT_URL = 'usuarios:minha_conta'
+LOGOUT_REDIRECT_URL = 'index'
 
 
 # Password validation

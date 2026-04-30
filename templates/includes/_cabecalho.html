@@ -7,6 +7,25 @@
     
 <div class="text-2xl font-extrabold text-primary tracking-tighter font-headline flex items-center"> <img src="{% static 'img/logo.ico'%}"  style="max-width: 10%; max-height: 10%; object-fit: contain;"><a href="/">Renter</a>  
 </div>
-<div class="flex items-center space-x-4"><a class="text-on-surface-variant hover:text-primary font-headline font-bold tracking-tight transition-colors duration-300 text-sm" href="/informacoescadastro"><span class="material-symbols-outlined mr-1 text-lg align-middle">campaign</span>Anunciar imóvel</a><a class="text-on-surface-variant hover:text-primary font-headline font-bold tracking-tight transition-colors duration-300 text-sm" href=""><span class="material-symbols-outlined mr-1 text-lg align-middle">account_circle</span>Login/Cadastro</a></div>
+<div class="flex items-center space-x-4">
+    <a class="text-on-surface-variant hover:text-primary font-headline font-bold tracking-tight transition-colors duration-300 text-sm" href="{% url 'informacoescadastro' %}">
+        <span class="material-symbols-outlined mr-1 text-lg align-middle">campaign</span>Anunciar imóvel
+    </a>
+    {% if request.user.is_authenticated %}
+    <a class="text-on-surface-variant hover:text-primary font-headline font-bold tracking-tight transition-colors duration-300 text-sm" href="{% url 'usuarios:minha_conta' %}">
+        <span class="material-symbols-outlined mr-1 text-lg align-middle">account_circle</span>{{ request.user.nome_completo|default:request.user.email }}
+    </a>
+    <a class="rounded-full bg-primary px-4 py-2 text-xs font-headline font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container" href="{% url 'usuarios:sair' %}">
+        Sair
+    </a>
+    {% else %}
+    <a class="text-on-surface-variant hover:text-primary font-headline font-bold tracking-tight transition-colors duration-300 text-sm" href="{% url 'usuarios:entrar' %}">
+        <span class="material-symbols-outlined mr-1 text-lg align-middle">login</span>Entrar
+    </a>
+    <a class="rounded-full bg-primary px-4 py-2 text-xs font-headline font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container" href="{% url 'usuarios:cadastro' %}">
+        Criar conta
+    </a>
+    {% endif %}
+</div>
 </div>
 </header>

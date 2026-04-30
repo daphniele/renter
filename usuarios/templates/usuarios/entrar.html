@@ -1,0 +1,140 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Entrar | Renter{% endblock %}
+
+{% block conteudo %}
+<main class="min-h-screen overflow-hidden bg-surface-container-lowest px-4 pb-20 pt-24 md:px-6 lg:pt-32">
+    <section class="relative mx-auto max-w-7xl">
+        <div class="pointer-events-none absolute -left-20 top-12 h-64 w-64 rounded-full bg-primary/5 blur-[100px]"></div>
+        <div class="pointer-events-none absolute -right-10 top-0 h-80 w-80 rounded-full bg-secondary/5 blur-[100px]"></div>
+
+        <div class="relative grid grid-cols-1 items-stretch lg:grid-cols-2">
+            
+            <!-- Coluna da Esquerda: Branding/Info -->
+            <div class="relative flex flex-col justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary-container p-8 text-white shadow-2xl md:p-14 lg:pr-16">
+                <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-3xl"></div>
+                
+                <div class="relative z-10">
+                    <span class="inline-flex items-center rounded-full bg-white/10 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md ring-1 ring-white/20">
+                        Portal de acesso
+                    </span>
+                    
+                    <h1 class="mt-8 font-headline text-4xl font-extrabold leading-tight tracking-tight md:text-5xl lg:text-6xl">
+                        Sua conta Renter, <br/>
+                        <span class="text-primary-fixed-dim">pronta para o próximo passo.</span>
+                    </h1>
+                    
+                    <p class="mt-8 max-w-lg text-lg leading-relaxed text-white/80">
+                        Centralize seus anúncios, conversas e contratos em um único lugar inteligente.
+                    </p>
+
+                    <div class="mt-12 sm:grid sm:grid-cols-2">
+                        <div class="group rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:bg-white/10 sm:mr-3">
+                            <span class="material-symbols-outlined text-3xl text-secondary-fixed-dim">shield_lock</span>
+                            <h3 class="mt-4 text-sm font-bold uppercase tracking-wider">Segurança Nativa</h3>
+                            <p class="mt-2 text-sm text-white/70 leading-relaxed">Proteção de dados com criptografia de ponta a ponta.</p>
+                        </div>
+                        <div class="group mt-6 rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:bg-white/10 sm:mt-0 sm:ml-3">
+                            <span class="material-symbols-outlined text-3xl text-secondary-fixed-dim">speed</span>
+                            <h3 class="mt-4 text-sm font-bold uppercase tracking-wider">Fluxo Ágil</h3>
+                            <p class="mt-2 text-sm text-white/70 leading-relaxed">Acesse suas métricas e imóveis com um clique.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna da Direita: Formulário -->
+            <div class="mt-12 flex flex-col justify-center lg:mt-0 lg:pl-12">
+                <div class="w-full max-w-md mx-auto lg:mx-0">
+                    <div class="mb-10">
+                        <h2 class="font-headline text-3xl font-bold tracking-tight text-on-surface">Bem-vindo de volta</h2>
+                        <p class="mt-3 text-on-surface-variant">Insira suas credenciais para acessar sua conta.</p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ next_url }}">
+
+                        {% if form.non_field_errors %}
+                        <div class="mb-6 rounded-xl bg-error-container/50 p-4 text-sm font-medium text-error ring-1 ring-error/20">
+                            {% for error in form.non_field_errors %}
+                            <p class="flex items-center">
+                                <span class="material-symbols-outlined mr-2 text-base">error</span>
+                                {{ error }}
+                            </p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div>
+                            <!-- Input de Email -->
+                            <div class="group">
+                                <label for="{{ form.email.id_for_label }}" class="mb-2 block text-sm font-semibold text-on-surface-variant transition-colors group-focus-within:text-primary">
+                                    {{ form.email.label }}
+                                </label>
+                                <div class="relative">
+                                    {{ form.email }}
+                                </div>
+                                {% for error in form.email.errors %}
+                                <p class="mt-2 text-xs font-medium text-error">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Input de Senha -->
+                            <div class="group mt-5">
+                                <div class="mb-2 flex items-center justify-between">
+                                    <label for="{{ form.password.id_for_label }}" class="block text-sm font-semibold text-on-surface-variant transition-colors group-focus-within:text-primary">
+                                        {{ form.password.label }}
+                                    </label>
+                                    <a href="#" class="text-xs font-medium text-primary hover:underline">Esqueceu a senha?</a>
+                                </div>
+                                {{ form.password }}
+                                {% for error in form.password.errors %}
+                                <p class="mt-2 text-xs font-medium text-error">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <button type="submit" class="relative mt-6 w-full overflow-hidden rounded-xl bg-primary px-6 py-4 font-headline text-sm font-bold uppercase tracking-[0.15em] text-white shadow-lg transition-all hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98]">
+                            Entrar na plataforma
+                        </button>
+                    </form>
+
+                    <!-- Footer do Card -->
+                    <div class="mt-10 pt-8 border-t border-outline-variant/30">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-secondary/60">Novo por aqui?</p>
+                                <p class="mt-1 text-sm text-on-surface-variant">Crie sua conta em segundos.</p>
+                            </div>
+                            <a href="{% url 'usuarios:cadastro' %}{% if next_url %}?next={{ next_url|urlencode }}{% endif %}" 
+                               class="mt-4 inline-flex items-center justify-center rounded-lg border border-outline px-4 py-2 text-sm font-bold text-primary transition hover:bg-primary/5 sm:mt-0 sm:ml-6">
+                                Cadastrar-se
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<style>
+    input[type="email"], 
+    input[type="password"],
+    input[type="text"] {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border-radius: 0.75rem;
+        background-color: var(--md-sys-color-surface-container-lowest, #fff);
+        border: 1px solid rgba(var(--md-sys-color-outline-variant-rgb, 120, 120, 120), 0.4);
+        transition: all 0.2s ease;
+    }
+    input:focus {
+        outline: none;
+        border-color: #00236f;
+        box-shadow: 0 0 0 4px rgba(0, 35, 111, 0.1);
+    }
+</style>
+{% endblock %}

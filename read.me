@@ -43,7 +43,14 @@ uv run django-admin startapp [nome-do-app]
 
 // banco relacional
 
-// o Mongo continua como banco default
-// o Postgres fica disponivel no alias "relational" dentro do Django
+// o Postgres agora e o banco default do Django
+// o Mongo fica disponivel apenas como alias secundario "mongodb"
 
-uv run python manage.py migrate --database=relational
+uv run python manage.py migrate
+
+// rotas novas de autenticacao
+
+/usuarios/entrar/
+/usuarios/cadastro/
+/usuarios/sair/
+/usuarios/minha-conta/

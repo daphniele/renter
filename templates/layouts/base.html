@@ -24,6 +24,16 @@
 {% endblock %}
 
 <!-- CONTEÚDO -->
+{% if messages %}
+<div class="fixed right-4 top-24 z-[60] flex w-[min(26rem,calc(100%-2rem))] flex-col gap-3">
+    {% for message in messages %}
+    <div class="rounded-2xl border border-outline-variant/40 bg-white/95 px-5 py-4 shadow-xl backdrop-blur">
+        <p class="text-sm font-semibold text-primary">{{ message }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
 {% block conteudo %}
 {% endblock %}
 

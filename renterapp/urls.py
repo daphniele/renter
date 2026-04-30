@@ -15,13 +15,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from siterenter.views import index
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('usuarios/', include('usuarios.urls')),
     path('', include(arg='siterenter.urls')),
     path('', include(arg='imoveis.urls')),
-
-
 ]

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -i ./assets/css/tailwind.css -o ./static/css/app.css --minify",
-    "dev:css": "tailwindcss -i ./assets/css/tailwind.css -o ./static/css/app.css --watch"
+    "dev:css": "tailwindcss -i ./assets/css/tailwind.css -o ./static/css/app.css --watch --poll"
   },
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
