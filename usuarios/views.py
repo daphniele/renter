@@ -4,6 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 
+from imoveis.models import Imovel
+
 from .forms import CadastroForm, LoginForm
 
 
@@ -58,4 +60,8 @@ def sair(request):
 
 @login_required
 def minha_conta(request):
-    return render(request, 'usuarios/minha_conta.html')
+    imoveis = Imovel.objects.filter(proprietario=request.user) if request.user.eh_proprietario else Imovel.objects.none()
+    context = {
+        'imoveis': imoveis,
+    }
+    return render(request, 'usuarios/minha_conta.html', context)

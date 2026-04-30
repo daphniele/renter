@@ -1,265 +1,181 @@
-
 {% extends 'layouts/base.html' %}
 {% load static %}
 
 {% block conteudo%}
+<main class="pb-32 pt-24">
+    <section class="mx-auto max-w-7xl px-8 pb-20 pt-12">
+        <div class="mb-12">
+            <h1 class="mb-4 font-headline text-5xl font-extrabold leading-tight tracking-tighter text-primary md:text-6xl">
+                Encontre seu proximo lar<br><span class="text-secondary">direto com o proprietario.</span>
+            </h1>
+            <p class="max-w-2xl font-body text-lg text-on-surface-variant">
+                A plataforma que conecta pessoas e imoveis de forma facil, rapida e completa.
+            </p>
+        </div>
 
+        <form method="get" class="rounded-[2rem] border border-outline-variant/20 bg-surface-container-lowest p-5 shadow-xl">
+            <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto_auto] lg:items-end">
+                <div class="flex items-center gap-3 rounded-[1.5rem] border border-outline-variant/20 px-4 py-4">
+                    <span class="material-symbols-outlined text-primary">location_on</span>
+                    <div class="min-w-0 flex-1">
+                        <label for="{{ form_busca.bairro.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Localizacao</label>
+                        {{ form_busca.bairro }}
+                    </div>
+                </div>
 
-<main class="pt-24 pb-32">
-<!-- Hero & Search Section -->
-<section class="max-w-7xl mx-auto px-8 pt-12 pb-20">
-<div class="mb-12">
-<h1 class="font-headline text-5xl md:text-6xl font-extrabold text-primary leading-tight tracking-tighter mb-4">Encontre seu próximo lar<br/><span class="text-secondary">direto com o proprietário.</span>
-</h1>
-<p class="text-on-surface-variant text-lg max-w-2xl font-body">
-                    A plataforma que conecta pessoas e imóveis de forma fácil, rápida e completa</p>
-</div>
-<!-- Enhanced Search Tray -->
-<div class="bg-surface-container-lowest p-4 rounded-full premium-shadow flex flex-wrap lg:flex-nowrap items-center gap-4 border border-outline-variant/20">
-<div class="flex-1 flex items-center px-4 gap-3 border-r border-outline-variant/30">
-<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
-<div class="flex flex-col">
-<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Localização</span>
-<select class="bg-transparent border-none p-0 focus:ring-0 text-sm font-semibold w-full cursor-pointer"><option value="">Selecione o Bairro</option><option value="centro">Centro</option><option value="efapi">Efapi</option><option value="passo-dos-fortes">Passo dos Fortes</option><option value="santa-maria">Santa Maria</option><option value="bela-vista">Bela Vista</option></select>
-</div>
-</div>
-<div class="flex-1 flex items-center px-4 gap-3 border-r border-outline-variant/30">
-<span class="material-symbols-outlined text-primary" data-icon="home">home</span>
-<div class="flex flex-col">
-<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Tipo de Imóvel</span>
-<select class="bg-transparent border-none p-0 focus:ring-0 text-sm font-semibold w-full"><option>Apartamento</option><option>Casa</option><option>Kitnet</option><option>Quarto</option></select>
-</div>
-</div>
-<div class="flex-1 flex items-center px-4 gap-3 border-r border-outline-variant/30">
-<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
-<div class="flex flex-col">
-<span class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Preço Máximo</span>
-<input class="bg-transparent border-none p-0 focus:ring-0 text-sm font-semibold placeholder:text-outline/50 w-full" placeholder="Até R$ 10.000" type="text"/>
-</div>
-</div>
-<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-headline font-bold text-sm tracking-wide transition-transform active:scale-95">
+                <div class="flex items-center gap-3 rounded-[1.5rem] border border-outline-variant/20 px-4 py-4">
+                    <span class="material-symbols-outlined text-primary">home</span>
+                    <div class="min-w-0 flex-1">
+                        <label for="{{ form_busca.tipo_imovel.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tipo de imovel</label>
+                        {{ form_busca.tipo_imovel }}
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 rounded-[1.5rem] border border-outline-variant/20 px-4 py-4">
+                    <span class="material-symbols-outlined text-primary">payments</span>
+                    <div class="min-w-0 flex-1">
+                        <label for="{{ form_busca.preco_max.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Preco maximo</label>
+                        {{ form_busca.preco_max }}
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 rounded-[1.5rem] border border-outline-variant/20 px-4 py-4">
+                    <span class="material-symbols-outlined text-primary">bed</span>
+                    <div class="min-w-0 flex-1">
+                        <label for="{{ form_busca.quartos_min.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Quartos minimos</label>
+                        {{ form_busca.quartos_min }}
+                    </div>
+                </div>
+
+                <button class="rounded-full bg-gradient-to-br from-primary to-primary-container px-8 py-4 font-headline text-sm font-bold tracking-wide text-on-primary transition-transform active:scale-95" type="submit">
                     Buscar Agora
-                </button><button class="flex items-center gap-2 px-6 py-4 rounded-full font-headline font-bold text-sm tracking-wide border border-primary text-primary hover:bg-primary/5 transition-colors active:scale-95"><span class="material-symbols-outlined text-lg">tune</span>Mais filtros</button>
-</div>
-</section>
-<!-- Featured Listings Grid -->
-<section class="max-w-7xl mx-auto px-8 py-20 bg-surface-container-low rounded-[3rem]">
-<div class="flex justify-between items-end mb-12">
-<div>
-<h2 class="font-headline text-3xl font-extrabold text-primary tracking-tight">Destaques da Semana</h2>
-<p class="text-on-surface-variant font-body">Curadoria exclusiva de propriedades verificadas.</p>
-</div>
-<a class="text-primary font-bold hover:underline underline-offset-4 flex items-center gap-2" href="#">
-                    Ver todos os imóveis <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
-</a>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Card 1 -->
-<div class="group bg-surface-container-lowest rounded-xl overflow-hidden premium-shadow transition-all duration-300 hover:translate-y-[-4px]">
-<div class="relative h-64 overflow-hidden">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="luxury modern white villa with swimming pool and palm trees under a clear blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAmL1yzPAgiJ7ZPS-FYC75F_Z26yJzQ1rI5CvCXybKNkCKXumi8CbZHeeohQd66b6QTt6Q17_HmeCk4FcanEzk2Sib6fP_GuMrJczu_DufoKR_4b0MX7Oy6txUPKPio3omPTRUDxuMXvKwI3FYG2r--NQIzOVSCN0By97ezpT__IWkzMiRXDjwim8ZwWhtNy6ycbQc2LBSobTKJtem9DC9fxaT8zYeFWa_AUTKdCXg1O3Qz58l5ykrW16EZ3fooxHEXMErXJ8dBqKl"/>
-<div class="absolute top-4 left-4 flex gap-2">
-<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-md">Destaque</span>
-<span class="bg-white/80 text-primary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-md">Novo</span>
-</div>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline text-xl font-extrabold text-primary group-hover:text-secondary transition-colors">Villa Contemporânea</h3>
-<span class="font-headline font-extrabold text-primary text-xl">R$ 8.500<span class="text-xs text-on-surface-variant font-normal">/mês</span></span>
-</div>
-<p class="text-on-surface-variant text-sm mb-4 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
-                            Jardins, São Paulo
-                        </p>
-<div class="flex items-center gap-6 pt-4 border-t border-outline-variant/20">
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg" data-icon="bed">bed</span>
-                                3 Quartos
-                            </div>
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg" data-icon="bathtub">bathtub</span>
-                                4 Banheiros
-                            </div>
-</div>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="group bg-surface-container-lowest rounded-xl overflow-hidden premium-shadow transition-all duration-300 hover:translate-y-[-4px]">
-<div class="relative h-64 overflow-hidden">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="minimalist modern apartment interior with large windows and warm sunset light hitting the wooden floors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ncY5gxvwGu1yOEDZJMTuAQHq3HVPMEJonHshkyGF9v8Vn9GIrW7ylgNuYgbeFDDGhs2833CXLWzXcRK394aghoixf3TQB46r2DLG9M9jPafJTKoSL9_8SIswuIfTGBXTm2YQjG89W_DIYt_QPaLReqqjnX-_qluOv2rR1lP5X6pialoCmDnqWsrAkMOXaFY-ohA44NKfyPLYCCZHWUkQBpX54t7rGObl0ZKgBzcy_ORoY6ZKbZW9RB45WMS3qsb5f0mPcpN8SlU1"/>
-<div class="absolute top-4 left-4">
-<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-md">Verificado</span>
-</div>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline text-xl font-extrabold text-primary group-hover:text-secondary transition-colors">Loft Industrial High-End</h3>
-<span class="font-headline font-extrabold text-primary text-xl">R$ 5.200<span class="text-xs text-on-surface-variant font-normal">/mês</span></span>
-</div>
-<p class="text-on-surface-variant text-sm mb-4 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
-                            Leblon, Rio de Janeiro
-                        </p>
-<div class="flex items-center gap-6 pt-4 border-t border-outline-variant/20">
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg" data-icon="bed">bed</span>
-                                1 Quarto
-                            </div>
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg" data-icon="bathtub">bathtub</span>
-                                1 Banheiro
-                            </div>
-</div>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="group bg-surface-container-lowest rounded-xl overflow-hidden premium-shadow transition-all duration-300 hover:translate-y-[-4px]">
-<div class="relative h-64 overflow-hidden">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="spacious modern house with glass walls overlooking a lush garden during twilight with warm interior lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn9dphvsw9g7T-6U59EhHyvjwzxkgobDLWg4vk5u_R37iaiMULQsg-8WsvTSZ8ksH8KRtijQsE5AxqJXj3VgNUr0D727jKQSymaBCeEU0pFjiRGwF1sMLM4OjnSfFKM_oDkmdONRJpMKkJCWnT5ZqVv7Qoqc2oGxlHCyhSOEvYJy0pdLAnl1NuXDNIcRdVf8nA9tGtL3-ZJuoTDPvKfUfv_cczXERXmegd1lgzt9TNKJVCY9_JIy34nDnSwI_iMcEBPMn75MJmxUdb"/>
-<div class="absolute top-4 left-4">
-<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-md">Destaque</span>
-</div>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline text-xl font-extrabold text-primary group-hover:text-secondary transition-colors">Casa das Palmeiras</h3>
-<span class="font-headline font-extrabold text-primary text-xl">R$ 12.000<span class="text-xs text-on-surface-variant font-normal">/mês</span></span>
-</div>
-<p class="text-on-surface-variant text-sm mb-4 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
-                            Lago Norte, Brasília
-                        </p>
-<div class="flex items-center gap-6 pt-4 border-t border-outline-variant/20">
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg" data-icon="bed">bed</span>
-                                4 Quartos
-                            </div>
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg" data-icon="bathtub">bathtub</span>
-                                3 Banheiros
-                            </div>
-</div>
-</div>
-</div>
-<!-- Card 4 -->
-<div class="group bg-surface-container-lowest rounded-xl overflow-hidden premium-shadow transition-all duration-300 hover:translate-y-[-4px]">
-<div class="relative h-64 overflow-hidden">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="luxurious modern penthouse with large terrace and city view at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn9dphvsw9g7T-6U59EhHyvjwzxkgobDLWg4vk5u_R37iaiMULQsg-8WsvTSZ8ksH8KRtijQsE5AxqJXj3VgNUr0D727jKQSymaBCeEU0pFjiRGwF1sMLM4OjnSfFKM_oDkmdONRJpMKkJCWnT5ZqVv7Qoqc2oGxlHCyhSOEvYJy0pdLAnl1NuXDNIcRdVf8nA9tGtL3-ZJuoTDPvKfUfv_cczXERXmegd1lgzt9TNKJVCY9_JIy34nDnSwI_iMcEBPMn75MJmxUdb"/>
-<div class="absolute top-4 left-4">
-<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-md">Premium</span>
-</div>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline text-xl font-extrabold text-primary group-hover:text-secondary transition-colors">Cobertura Duplex</h3>
-<span class="font-headline font-extrabold text-primary text-xl">R$ 15.000<span class="text-xs text-on-surface-variant font-normal">/mês</span></span>
-</div>
-<p class="text-on-surface-variant text-sm mb-4 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">location_on</span>
-                            Vila Madalena, São Paulo
-                        </p>
-<div class="flex items-center gap-6 pt-4 border-t border-outline-variant/20">
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg">bed</span>
-                                3 Quartos
-                            </div>
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg">bathtub</span>
-                                4 Banheiros
-                            </div>
-</div>
-</div>
-</div>
-<!-- Card 5 -->
-<div class="group bg-surface-container-lowest rounded-xl overflow-hidden premium-shadow transition-all duration-300 hover:translate-y-[-4px]">
-<div class="relative h-64 overflow-hidden">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="modern studio apartment with industrial design elements and compact kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ncY5gxvwGu1yOEDZJMTuAQHq3HVPMEJonHshkyGF9v8Vn9GIrW7ylgNuYgbeFDDGhs2833CXLWzXcRK394aghoixf3TQB46r2DLG9M9jPafJTKoSL9_8SIswuIfTGBXTm2YQjG89W_DIYt_QPaLReqqjnX-_qluOv2rR1lP5X6pialoCmDnqWsrAkMOXaFY-ohA44NKfyPLYCCZHWUkQBpX54t7rGObl0ZKgBzcy_ORoY6ZKbZW9RB45WMS3qsb5f0mPcpN8SlU1"/>
-<div class="absolute top-4 left-4">
-<span class="bg-white/80 text-primary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-md">Novo</span>
-</div>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline text-xl font-extrabold text-primary group-hover:text-secondary transition-colors">Studio Design Savassi</h3>
-<span class="font-headline font-extrabold text-primary text-xl">R$ 3.800<span class="text-xs text-on-surface-variant font-normal">/mês</span></span>
-</div>
-<p class="text-on-surface-variant text-sm mb-4 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">location_on</span>
-                            Savassi, Belo Horizonte
-                        </p>
-<div class="flex items-center gap-6 pt-4 border-t border-outline-variant/20">
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg">bed</span>
-                                1 Quarto
-                            </div>
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg">bathtub</span>
-                                1 Banheiro
-                            </div>
-</div>
-</div>
-</div>
-<!-- Card 6 -->
-<div class="group bg-surface-container-lowest rounded-xl overflow-hidden premium-shadow transition-all duration-300 hover:translate-y-[-4px]">
-<div class="relative h-64 overflow-hidden">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="large suburban family home with a big swimming pool and landscaped garden" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAmL1yzPAgiJ7ZPS-FYC75F_Z26yJzQ1rI5CvCXybKNkCKXumi8CbZHeeohQd66b6QTt6Q17_HmeCk4FcanEzk2Sib6fP_GuMrJczu_DufoKR_4b0MX7Oy6txUPKPio3omPTRUDxuMXvKwI3FYG2r--NQIzOVSCN0By97ezpT__IWkzMiRXDjwim8ZwWhtNy6ycbQc2LBSobTKJtem9DC9fxaT8zYeFWa_AUTKdCXg1O3Qz58l5ykrW16EZ3fooxHEXMErXJ8dBqKl"/>
-<div class="absolute top-4 left-4">
-<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full backdrop-blur-md">Verificado</span>
-</div>
-</div>
-<div class="p-6">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline text-xl font-extrabold text-primary group-hover:text-secondary transition-colors">Residencial Alphaville</h3>
-<span class="font-headline font-extrabold text-primary text-xl">R$ 9.500<span class="text-xs text-on-surface-variant font-normal">/mês</span></span>
-</div>
-<p class="text-on-surface-variant text-sm mb-4 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm">location_on</span>
-                            Alphaville, Santana de Parnaíba
-                        </p>
-<div class="flex items-center gap-6 pt-4 border-t border-outline-variant/20">
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg">bed</span>
-                                5 Quartos
-                            </div>
-<div class="flex items-center gap-2 text-on-surface-variant text-sm">
-<span class="material-symbols-outlined text-lg">bathtub</span>
-                                6 Banheiros
-                            </div>
-</div>
-</div>
-</div></div>
-</section>
-<!-- How it Works Section -->
-<section class="max-w-7xl mx-auto px-8 py-24 bg-primary-container rounded-[3rem] my-20">
-<div class="text-center mb-16">
-<h2 class="font-headline text-4xl font-extrabold text-white mb-4 tracking-tighter">Como a Renter funciona</h2>
-<p class="text-on-primary-container font-body text-lg">A revolução no mercado imobiliário P2P, em três passos simples:</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-<div class="text-center group">
-<div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-white/20 transition-colors duration-300">
-<span class="material-symbols-outlined text-white transition-colors" data-icon="search_check" style="font-size: 32px;">campaign</span>
-</div>
-<h4 class="font-headline font-bold text-xl text-white mb-3">Proprietários anunciam imóveis</h4>
-<p class="text-on-primary-container text-sm leading-relaxed">Se você é proprietário de um imóvel e deseja alugá-lo sem a intermediação de uma imobiliária, você pode anunciá-lo aqui. Saiba mais sobre como anunciar seu imóvel neste link. </p>
-</div>
-<div class="text-center group">
-<div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-white/20 transition-colors duration-300">
-<span class="material-symbols-outlined text-white transition-colors" data-icon="forum" style="font-size: 32px;">forum</span>
-</div>
-<h4 class="font-headline font-bold text-xl text-white mb-3">Alugue direto com o proprietário</h4>
-<p class="text-on-primary-container text-sm leading-relaxed">Converse diretamente com o proprietário para alugar o imóvel desejado. </p>
-</div>
-<div class="text-center group">
-<div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-white/20 transition-colors duration-300">
-<span class="material-symbols-outlined text-white transition-colors" data-icon="contract_edit" style="font-size: 32px;">contract_edit</span>
-</div>
-<h4 class="font-headline font-bold text-xl text-white mb-3">Contrato Digital</h4>
-<p class="text-on-primary-container text-sm leading-relaxed">O aluguel fica mais seguro se houver um contrato. Finalize a locação com nossa assessoria jurídica </p>
-</div>
-</div>
-</section>
-</main>
+                </button>
 
+                <a href="{% url 'index' %}" class="inline-flex items-center justify-center rounded-full border border-primary px-6 py-4 font-headline text-sm font-bold tracking-wide text-primary transition-colors hover:bg-primary/5">
+                    Limpar
+                </a>
+            </div>
+        </form>
+    </section>
+
+    <section class="mx-auto max-w-7xl rounded-[3rem] bg-surface-container-low px-8 py-20">
+        <div class="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+                <h2 class="font-headline text-3xl font-extrabold tracking-tight text-primary">
+                    {% if filtros_aplicados %}Resultados da busca{% else %}Imoveis cadastrados{% endif %}
+                </h2>
+                <p class="font-body text-on-surface-variant">
+                    {{ total_resultados }} resultado{{ total_resultados|pluralize }} encontrado{{ total_resultados|pluralize }}{% if filtros_aplicados %} com {{ filtros_aplicados }} filtro{{ filtros_aplicados|pluralize }} aplicado{{ filtros_aplicados|pluralize }}{% else %} para voce explorar agora{% endif %}.
+                </p>
+            </div>
+            <a class="flex items-center gap-2 font-bold text-primary hover:underline underline-offset-4" href="{% url 'informacoescadastro' %}">
+                Anunciar um imovel <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+        </div>
+
+        {% if form_busca.errors %}
+        <div class="mb-8 rounded-[1.5rem] border border-error/20 bg-error-container px-5 py-4">
+            {% for field in form_busca %}
+                {% for error in field.errors %}
+                <p class="text-sm font-medium text-on-error-container">{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if imoveis %}
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {% for imovel in imoveis %}
+            <article class="group overflow-hidden rounded-xl bg-surface-container-lowest shadow-lg transition-all duration-300 hover:-translate-y-1">
+                <div class="relative flex h-56 items-center justify-center overflow-hidden bg-gradient-to-br from-primary/20 via-secondary/10 to-white">
+                    <div class="absolute left-4 top-4 flex gap-2">
+                        <span class="rounded-full bg-secondary-fixed px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-on-secondary-fixed">
+                            {{ imovel.get_tipo_imovel_display }}
+                        </span>
+                        <span class="rounded-full bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary">
+                            {{ imovel.get_bairro_display }}
+                        </span>
+                    </div>
+                    <span class="material-symbols-outlined text-[88px] text-primary/25">apartment</span>
+                </div>
+
+                <div class="p-6">
+                    <div class="mb-2 flex items-start justify-between gap-4">
+                        <h3 class="font-headline text-xl font-extrabold text-primary transition-colors group-hover:text-secondary">{{ imovel.titulo }}</h3>
+                        <span class="font-headline text-xl font-extrabold text-primary">
+                            R$ {{ imovel.aluguel_mensal }}<span class="text-xs font-normal text-on-surface-variant">/mes</span>
+                        </span>
+                    </div>
+
+                    <p class="mb-4 flex items-center gap-1 text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined text-sm">location_on</span>
+                        {{ imovel.endereco_completo }}
+                    </p>
+
+                    <p class="line-clamp-3 text-sm leading-6 text-on-surface-variant">
+                        {{ imovel.descricao }}
+                    </p>
+
+                    <div class="mt-5 flex items-center gap-6 border-t border-outline-variant/20 pt-4">
+                        <div class="flex items-center gap-2 text-sm text-on-surface-variant">
+                            <span class="material-symbols-outlined text-lg">bed</span>
+                            {{ imovel.quartos }} quarto{{ imovel.quartos|pluralize }}
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-on-surface-variant">
+                            <span class="material-symbols-outlined text-lg">bathtub</span>
+                            {{ imovel.banheiros }} banheiro{{ imovel.banheiros|pluralize }}
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-on-surface-variant">
+                            <span class="material-symbols-outlined text-lg">straighten</span>
+                            {{ imovel.area_m2 }} m2
+                        </div>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="rounded-[2rem] border border-dashed border-outline-variant/50 bg-surface-container-lowest px-8 py-14 text-center">
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Nenhum resultado</p>
+            <h3 class="mt-3 font-headline text-2xl font-bold text-primary">Nenhum imovel encontrado com esses filtros</h3>
+            <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-on-surface-variant">
+                Tente ajustar bairro, tipo, faixa de preco ou quantidade minima de quartos para ampliar sua busca.
+            </p>
+            <a href="{% url 'index' %}" class="mt-6 inline-flex rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container">
+                Limpar filtros
+            </a>
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="mx-auto my-20 max-w-7xl rounded-[3rem] bg-primary-container px-8 py-24">
+        <div class="mb-16 text-center">
+            <h2 class="mb-4 font-headline text-4xl font-extrabold tracking-tighter text-white">Como a Renter funciona</h2>
+            <p class="font-body text-lg text-on-primary-container">A revolucao no mercado imobiliario P2P, em tres passos simples:</p>
+        </div>
+        <div class="grid grid-cols-1 gap-12 md:grid-cols-3">
+            <div class="group text-center">
+                <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 transition-colors duration-300 group-hover:bg-white/20">
+                    <span class="material-symbols-outlined text-white" style="font-size: 32px;">campaign</span>
+                </div>
+                <h4 class="mb-3 font-headline text-xl font-bold text-white">Proprietarios anunciam imoveis</h4>
+                <p class="text-sm leading-relaxed text-on-primary-container">Se voce e proprietario de um imovel e deseja aluga-lo sem a intermediacao de uma imobiliaria, pode anuncia-lo aqui.</p>
+            </div>
+            <div class="group text-center">
+                <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 transition-colors duration-300 group-hover:bg-white/20">
+                    <span class="material-symbols-outlined text-white" style="font-size: 32px;">forum</span>
+                </div>
+                <h4 class="mb-3 font-headline text-xl font-bold text-white">Alugue direto com o proprietario</h4>
+                <p class="text-sm leading-relaxed text-on-primary-container">Converse diretamente com o proprietario para alugar o imovel desejado.</p>
+            </div>
+            <div class="group text-center">
+                <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 transition-colors duration-300 group-hover:bg-white/20">
+                    <span class="material-symbols-outlined text-white" style="font-size: 32px;">contract_edit</span>
+                </div>
+                <h4 class="mb-3 font-headline text-xl font-bold text-white">Contrato Digital</h4>
+                <p class="text-sm leading-relaxed text-on-primary-container">O aluguel fica mais seguro se houver um contrato. Finalize a locacao com nossa assessoria juridica.</p>
+            </div>
+        </div>
+    </section>
+</main>
 {% endblock %}
