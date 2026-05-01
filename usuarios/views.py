@@ -60,7 +60,10 @@ def sair(request):
 
 @login_required
 def minha_conta(request):
-    imoveis = Imovel.objects.filter(proprietario=request.user) if request.user.eh_proprietario else Imovel.objects.none()
+    imoveis = (
+        Imovel.objects.filter(proprietario=request.user).prefetch_related('fotos')
+        if request.user.eh_proprietario else Imovel.objects.none()
+    )
     context = {
         'imoveis': imoveis,
     }

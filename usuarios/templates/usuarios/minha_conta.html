@@ -58,6 +58,12 @@
             <div class="mt-8 grid gap-5">
                 {% for imovel in imoveis %}
                 <article class="rounded-[1.5rem] border border-outline-variant/30 bg-surface-container-low p-6 shadow-sm">
+                    {% if imovel.foto_capa_url %}
+                    <div class="mb-5 overflow-hidden rounded-[1.5rem] bg-surface-container-high">
+                        <img src="{{ imovel.foto_capa_url }}" alt="{{ imovel.titulo }}" class="h-56 w-full object-cover">
+                    </div>
+                    {% endif %}
+
                     <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                         <div>
                             <p class="text-xs font-bold uppercase tracking-[0.18em] text-secondary">{{ imovel.get_tipo_imovel_display }}</p>

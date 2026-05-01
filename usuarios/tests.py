@@ -2,6 +2,8 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
+from imoveis.models import Imovel
+
 
 class AutenticacaoFlowTests(TestCase):
     def setUp(self):
@@ -173,3 +175,64 @@ class AutenticacaoFlowTests(TestCase):
         self.assertContains(autenticado, reverse('usuarios:minha_conta'))
         self.assertContains(autenticado, reverse('usuarios:sair'))
         self.assertContains(autenticado, 'Helena Header')
+
+    def test_dashboard_do_proprietario_lista_apenas_os_proprios_imoveis(self):
+        proprietario = self.UserModel.objects.create_user(
+            email='painel@example.com',
+            password='SenhaForte123!',
+            nome_completo='Priscila Painel',
+            tipo_conta=self.UserModel.TipoConta.PROPRIETARIO,
+        )
+        outro_proprietario = self.UserModel.objects.create_user(
+            email='outro@example.com',
+            password='SenhaForte123!',
+            nome_completo='Otavio Outro',
+            tipo_conta=self.UserModel.TipoConta.PROPRIETARIO,
+        )
+        Imovel.objects.create(
+            proprietario=proprietario,
+            titulo='Cobertura com terraco',
+            descricao='Vista aberta e acabamentos novos.',
+            tipo_imovel=Imovel.TipoImovel.APARTAMENTO,
+            aluguel_mensal='4200.00',
+            area_m2=140,
+            quartos=3,
+            banheiros=3,
+            endereco_completo='Rua Alfa, 100',
+            bairro=Imovel.Bairro.CENTRO,
+        )
+        Imovel.objects.create(
+            proprietario=outro_proprietario,
+            titulo='Casa de outro usuario',
+            descricao='Nao deveria aparecer no painel errado.',
+            tipo_imovel=Imovel.TipoImovel.CASA,
+            aluguel_mensal='3100.00',
+            area_m2=120,
+            quartos=2,
+            banheiros=2,
+            endereco_completo='Rua Beta, 200',
+            bairro=Imovel.Bairro.EFAPI,
+        )
+
+        self.client.force_login(proprietario)
+        response = self.client.get(reverse('usuarios:minha_conta'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Meus anuncios')
+        self.assertContains(response, 'Cobertura com terraco')
+        self.assertNotContains(response, 'Casa de outro usuario')
+
+    def test_dashboard_do_proprietario_sem_imoveis_exibe_estado_vazio(self):
+        proprietario = self.UserModel.objects.create_user(
+            email='vazio@example.com',
+            password='SenhaForte123!',
+            nome_completo='Valeria Vazia',
+            tipo_conta=self.UserModel.TipoConta.PROPRIETARIO,
+        )
+
+        self.client.force_login(proprietario)
+        response = self.client.get(reverse('usuarios:minha_conta'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Nenhum anuncio ainda')
+        self.assertContains(response, reverse('cadastroimoveis'))

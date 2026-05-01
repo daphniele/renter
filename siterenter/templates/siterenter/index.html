@@ -96,12 +96,20 @@
                             {{ imovel.get_bairro_display }}
                         </span>
                     </div>
+                    {% if imovel.foto_capa_url %}
+                    <img src="{{ imovel.foto_capa_url }}" alt="{{ imovel.titulo }}" class="h-full w-full object-cover">
+                    {% else %}
                     <span class="material-symbols-outlined text-[88px] text-primary/25">apartment</span>
+                    {% endif %}
                 </div>
 
                 <div class="p-6">
                     <div class="mb-2 flex items-start justify-between gap-4">
-                        <h3 class="font-headline text-xl font-extrabold text-primary transition-colors group-hover:text-secondary">{{ imovel.titulo }}</h3>
+                        <h3 class="font-headline text-xl font-extrabold text-primary transition-colors group-hover:text-secondary">
+                            <a href="{% url 'imovelpublico' imovel.id %}" class="hover:underline underline-offset-4">
+                                {{ imovel.titulo }}
+                            </a>
+                        </h3>
                         <span class="font-headline text-xl font-extrabold text-primary">
                             R$ {{ imovel.aluguel_mensal }}<span class="text-xs font-normal text-on-surface-variant">/mes</span>
                         </span>
@@ -130,6 +138,10 @@
                             {{ imovel.area_m2 }} m2
                         </div>
                     </div>
+
+                    <a href="{% url 'imovelpublico' imovel.id %}" class="mt-6 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container">
+                        Ver detalhes e alugar
+                    </a>
                 </div>
             </article>
             {% endfor %}

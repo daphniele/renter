@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
+from cloudinary.models import CloudinaryField
 
 
 class Imovel(models.Model):
@@ -68,6 +69,13 @@ class Imovel(models.Model):
     varanda = models.BooleanField(default=False)
     endereco_completo = models.CharField('endereco completo', max_length=255)
     bairro = models.CharField(max_length=30, choices=Bairro.choices)
+    documento_propriedade = CloudinaryField(
+        'documento de propriedade',
+        resource_type='raw',
+        folder='renter/documentos',
+        blank=True,
+        null=True,
+    )
     criado_em = models.DateTimeField(auto_now_add=True)
     atualizado_em = models.DateTimeField(auto_now=True)
 
@@ -78,3 +86,65 @@ class Imovel(models.Model):
 
     def __str__(self):
         return self.titulo
+
+    @property
+    def foto_capa(self):
+        fotos_em_cache = getattr(self, '_prefetched_objects_cache', {}).get('fotos')
+        if fotos_em_cache is not None:
+            fotos_ordenadas = sorted(fotos_em_cache, key=lambda foto: (foto.ordem, foto.id))
+            return fotos_ordenadas[0] if fotos_ordenadas else None
+        return self.fotos.order_by('ordem', 'id').first()
+
+    @property
+    def foto_capa_url(self):
+        foto = self.foto_capa
+        if foto and foto.imagem:
+            return foto.imagem.url
+        return ''
+
+
+class ImovelFoto(models.Model):
+    imovel = models.ForeignKey(
+        Imovel,
+        on_delete=models.CASCADE,
+        related_name='fotos',
+        verbose_name='imovel',
+    )
+    imagem = CloudinaryField('imagem', resource_type='image', folder='renter/imoveis')
+    ordem = models.PositiveSmallIntegerField(default=0)
+    criada_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'foto do imovel'
+        verbose_name_plural = 'fotos do imovel'
+        ordering = ['ordem', 'id']
+
+    def __str__(self):
+        return f'Foto de {self.imovel.titulo}'
+
+
+class InteresseImovel(models.Model):
+    imovel = models.ForeignKey(
+        Imovel,
+        on_delete=models.CASCADE,
+        related_name='interesses',
+        verbose_name='imovel',
+    )
+    locatario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='interesses_em_imoveis',
+        verbose_name='locatario',
+    )
+    mensagem = models.TextField(blank=True)
+    criado_em = models.DateTimeField(auto_now_add=True)
+    atualizado_em = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'interesse em imovel'
+        verbose_name_plural = 'interesses em imoveis'
+        ordering = ['-criado_em']
+        unique_together = ('imovel', 'locatario')
+
+    def __str__(self):
+        return f'{self.locatario} interessado em {self.imovel}'
