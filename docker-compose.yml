@@ -40,7 +40,7 @@ services:
 
   web:
     build: .
-    container_name: django_app
+    container_name: django_appp
     command: python manage.py runserver 0.0.0.0:8000
     env_file:
       - .env
