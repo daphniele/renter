@@ -10,7 +10,9 @@ class ContratoLocacao(models.Model):
 
     class StatusContrato(models.TextChoices):
         RASCUNHO = 'RASCUNHO', 'Rascunho'
+        ALTERACOES_SOLICITADAS = 'ALTERACOES_SOLICITADAS', 'Alteracoes solicitadas'
         PENDENTE_ASSINATURA = 'PENDENTE_ASSINATURA', 'Pendente de assinatura'
+        APROVADO_LOCATARIO = 'APROVADO_LOCATARIO', 'Aprovado pelo locatario'
         ATIVO = 'ATIVO', 'Ativo'
         ENCERRADO = 'ENCERRADO', 'Encerrado'
         CANCELADO = 'CANCELADO', 'Cancelado'

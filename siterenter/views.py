@@ -6,7 +6,7 @@ from .forms import BuscaImovelForm
 
 def index(request):
     form = BuscaImovelForm(request.GET or None)
-    imoveis = Imovel.objects.all().prefetch_related('fotos')
+    imoveis = Imovel.objects.filter(status=Imovel.StatusImovel.DISPONIVEL).prefetch_related('fotos')
     filtros_aplicados = 0
 
     if form.is_valid():

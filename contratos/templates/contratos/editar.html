@@ -1,0 +1,249 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Contrato {{ contrato.numero_contrato }} | Renter{% endblock %}
+
+{% block conteudo %}
+<main class="px-6 pb-24 pt-32 md:px-12">
+    {% if pode_editar %}
+    <form method="post" class="mx-auto w-full max-w-4xl">
+        {% csrf_token %}
+    {% else %}
+    <div class="mx-auto w-full max-w-4xl">
+    {% endif %}
+
+        <div class="editorial-paper relative overflow-hidden rounded-xl bg-surface-container-lowest p-8 shadow-[0px_20px_40px_rgba(25,28,30,0.06)] md:p-16 lg:p-24">
+            <div class="absolute right-0 top-0 p-8 opacity-5">
+                <span class="material-symbols-outlined text-9xl">gavel</span>
+            </div>
+
+            <div class="mb-14 text-center">
+                <h1 class="font-headline text-3xl font-extrabold leading-tight tracking-tight text-primary md:text-4xl">
+                    CONTRATO PARTICULAR DE LOCACAO<br>DE IMOVEL RESIDENCIAL
+                </h1>
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm uppercase tracking-[0.22em] text-on-surface-variant">
+                    <span>Ref: {{ contrato.numero_contrato }}</span>
+                    <span class="h-1 w-1 rounded-full bg-outline-variant"></span>
+                    <span>{{ contrato.get_status_display }}</span>
+                </div>
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="mb-8 rounded-xl bg-error-container px-5 py-4 text-sm font-semibold text-on-error-container">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            {% if not pode_editar and not pode_revisar %}
+            <div class="mb-8 rounded-xl bg-primary-fixed/40 px-5 py-4 text-sm font-semibold text-on-primary-fixed-variant">
+                {% if contrato.status == 'PENDENTE_ASSINATURA' %}
+                Contrato enviado ao locatario. Aguarde aprovacao ou pedido de alteracoes.
+                {% elif contrato.status == 'ALTERACOES_SOLICITADAS' %}
+                Alteracoes solicitadas. O proprietario esta preparando uma nova versao.
+                {% elif contrato.status == 'ATIVO' %}
+                Contrato aprovado. O documento esta bloqueado para novas alteracoes.
+                {% elif contrato.status == 'APROVADO_LOCATARIO' %}
+                Contrato aprovado pelo locatario. Revise e confirme a aprovacao final para concluir a locacao.
+                {% else %}
+                Contrato em modo de visualizacao.
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="mb-14 grid gap-8 rounded-xl bg-surface-container-low/50 p-6 md:grid-cols-3 md:p-8">
+                <div>
+                    <h2 class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-primary">Locador</h2>
+                    <p class="text-lg font-bold">{{ contrato.proprietario_nome_snapshot }}</p>
+                    <p class="mt-1 text-sm text-on-surface-variant">{{ contrato.proprietario_email_snapshot }}</p>
+                </div>
+                <div>
+                    <h2 class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-primary">Locatario</h2>
+                    <p class="text-lg font-bold">{{ contrato.locatario_nome_snapshot }}</p>
+                    <p class="mt-1 text-sm text-on-surface-variant">{{ contrato.locatario_email_snapshot }}</p>
+                </div>
+                <div>
+                    <h2 class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-primary">Imovel</h2>
+                    <p class="text-lg font-bold">{{ contrato.titulo_imovel_snapshot }}</p>
+                    <p class="mt-1 text-sm text-on-surface-variant">{{ contrato.endereco_imovel_snapshot }}</p>
+                </div>
+            </div>
+
+            <div class="space-y-10 leading-relaxed text-on-surface">
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 1 - DO OBJETO</h2>
+                    <p>O objeto deste contrato e a locacao do imovel residencial situado no endereco descrito no cabecalho deste instrumento, em perfeitas condicoes de uso e habitabilidade.</p>
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 2 - DO PRAZO</h2>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>O prazo da locacao inicia-se em</span>
+                        {{ form.data_inicio }}
+                        <span>e finda-se em</span>
+                        {{ form.data_fim }}
+                        <span>.</span>
+                    </div>
+                    {{ form.data_inicio.errors }}{{ form.data_fim.errors }}
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 3 - DO VALOR DO ALUGUEL</h2>
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span>O valor mensal do aluguel e de R$</span>
+                            {{ form.valor_aluguel }}
+                            <span>.</span>
+                        </div>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <label class="flex flex-col gap-1 text-xs font-bold uppercase tracking-[0.16em] text-outline">
+                                Valor condominio
+                                {{ form.valor_condominio }}
+                            </label>
+                            <label class="flex flex-col gap-1 text-xs font-bold uppercase tracking-[0.16em] text-outline">
+                                Valor IPTU
+                                {{ form.valor_iptu }}
+                            </label>
+                        </div>
+                    </div>
+                    {{ form.valor_aluguel.errors }}{{ form.valor_condominio.errors }}{{ form.valor_iptu.errors }}
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 4 - DO VENCIMENTO</h2>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>O aluguel devera ser pago impreterivelmente ate o dia</span>
+                        {{ form.dia_vencimento }}
+                        <span>de cada mes.</span>
+                    </div>
+                    {{ form.dia_vencimento.errors }}
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 5 - DO ATRASO</h2>
+                    <div class="flex flex-wrap items-center gap-2 leading-loose">
+                        <span>Em caso de atraso, sera aplicada multa moratoria de</span>
+                        {{ form.multa_atraso_percentual }}
+                        <span>% sobre o valor do debito, acrescido de juros de</span>
+                        {{ form.juros_dia_percentual }}
+                        <span>% por dia de atraso.</span>
+                    </div>
+                    {{ form.multa_atraso_percentual.errors }}{{ form.juros_dia_percentual.errors }}
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 6 - DA GARANTIA</h2>
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span>A modalidade de garantia escolhida e</span>
+                            {{ form.tipo_garantia }}
+                            <span>.</span>
+                        </div>
+                        <label class="flex max-w-xs flex-col gap-1 text-xs font-bold uppercase tracking-[0.16em] text-outline">
+                            Valor caucao
+                            {{ form.valor_caucao }}
+                        </label>
+                    </div>
+                    {{ form.tipo_garantia.errors }}{{ form.valor_caucao.errors }}
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 7 - DO REAJUSTE</h2>
+                    <div class="flex flex-wrap items-center gap-2 leading-loose">
+                        <span>O valor do aluguel sera reajustado anualmente a cada</span>
+                        {{ form.frequencia_reajuste_meses }}
+                        <span>meses, utilizando o indice</span>
+                        {{ form.indice_reajuste }}
+                        <span>ou outro que venha a substitui-lo.</span>
+                    </div>
+                    {{ form.frequencia_reajuste_meses.errors }}{{ form.indice_reajuste.errors }}
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 8 - DA VISTORIA</h2>
+                    <p>A vistoria detalhada do imovel e parte integrante deste contrato, registrando o estado de conservacao e funcionamento de todas as instalacoes.</p>
+                    <label class="mt-6 flex flex-col gap-2 text-xs font-bold uppercase tracking-[0.16em] text-outline">
+                        Observacoes da vistoria
+                        {{ form.observacoes }}
+                    </label>
+                    {{ form.observacoes.errors }}
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-bold text-primary">CLAUSULA 9 - DA ASSINATURA ELETRONICA</h2>
+                    <p class="italic text-on-surface-variant">As partes concordam que este contrato sera assinado por meio eletronico, em conformidade com a MP no 2.200-2/2001, tendo plena validade juridica.</p>
+                </section>
+            </div>
+
+            <div class="mt-20 flex flex-col gap-10 border-t border-outline-variant/40 pt-14 md:flex-row md:items-end md:justify-between">
+                <div class="w-full text-center">
+                    <div class="mb-4 h-px bg-gradient-to-r from-transparent via-outline-variant to-transparent"></div>
+                    <p class="font-headline font-bold text-primary">{{ contrato.proprietario_nome_snapshot|upper }}</p>
+                    <p class="mt-1 text-xs uppercase tracking-[0.2em] text-outline">Locador</p>
+                </div>
+                <div class="w-full text-center">
+                    <div class="mb-4 h-px bg-gradient-to-r from-transparent via-outline-variant to-transparent"></div>
+                    <p class="font-headline font-bold text-primary">{{ contrato.locatario_nome_snapshot|upper }}</p>
+                    <p class="mt-1 text-xs uppercase tracking-[0.2em] text-outline">Locatario</p>
+                </div>
+            </div>
+
+            <div class="mt-16 flex flex-col justify-end gap-4 md:flex-row">
+                {% if conversa %}
+                <a href="{% url 'chat:conversa' conversa.id %}" class="inline-flex items-center justify-center gap-2 rounded-xl px-8 py-4 font-bold text-on-surface-variant transition hover:bg-surface-container-low">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    Voltar ao chat
+                </a>
+                {% endif %}
+                {% if pode_editar %}
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-primary to-primary-container px-10 py-4 font-bold text-on-primary shadow-lg transition hover:shadow-xl active:scale-95">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+                    Salvar alteracoes
+                </button>
+                {% if pode_enviar_para_revisao %}
+                <button type="submit" name="acao" value="publicar" class="inline-flex items-center justify-center gap-2 rounded-xl bg-secondary px-10 py-4 font-bold text-on-secondary shadow-lg transition hover:bg-on-secondary-container active:scale-95">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                    {{ texto_botao_publicar }}
+                </button>
+                {% endif %}
+                {% endif %}
+                {% if pode_aprovar_proprietario %}
+                <form method="post" action="{% url 'contratos:aprovar_proprietario' contrato.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-secondary px-10 py-4 font-bold text-on-secondary shadow-lg transition hover:bg-on-secondary-container active:scale-95 md:w-auto">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        Aprovar como proprietario
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+
+            {% if pode_revisar %}
+            <div class="mt-12 rounded-xl bg-surface-container-low p-6">
+                <h2 class="font-headline text-lg font-bold text-primary">Revisao do locatario</h2>
+                <div class="mt-5 flex flex-col gap-4">
+                    <form method="post" action="{% url 'contratos:solicitar_alteracoes' contrato.id %}" class="space-y-3">
+                        {% csrf_token %}
+                        <label for="texto-alteracoes" class="text-xs font-bold uppercase tracking-[0.16em] text-outline">Solicitar alteracoes</label>
+                        <textarea id="texto-alteracoes" name="texto" rows="4" class="w-full rounded-lg border-outline-variant bg-white p-4 text-sm focus:border-primary focus:ring-primary" placeholder="Escreva o que precisa ser ajustado no contrato..."></textarea>
+                        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-primary shadow-sm transition hover:bg-primary-fixed">
+                            <span class="material-symbols-outlined">edit_note</span>
+                            Enviar pedido de alteracoes
+                        </button>
+                    </form>
+                    <form method="post" action="{% url 'contratos:aprovar' contrato.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-secondary px-6 py-4 text-sm font-bold text-on-secondary shadow-lg transition hover:bg-on-secondary-container active:scale-95 md:w-auto">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Aprovar contrato
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    {% if pode_editar %}
+    </form>
+    {% else %}
+    </div>
+    {% endif %}
+</main>
+{% endblock %}

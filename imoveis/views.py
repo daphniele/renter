@@ -4,6 +4,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from usuarios.decorators import proprietario_required
 
+from chat.models import Conversa, Mensagem
+
 from .cloudinary_utils import cloudinary_configurado
 from .forms import ImovelForm
 from .models import Imovel, ImovelFoto, InteresseImovel
@@ -112,6 +114,7 @@ def imovelpublico(request, imovel_id):
     imovel = get_object_or_404(
         Imovel.objects.select_related('proprietario').prefetch_related('fotos'),
         pk=imovel_id,
+        status=Imovel.StatusImovel.DISPONIVEL,
     )
     interesse_existente = None
     if request.user.is_authenticated and not request.user.eh_proprietario:
@@ -128,7 +131,7 @@ def imovelpublico(request, imovel_id):
 
 @login_required
 def registrarinteresse(request, imovel_id):
-    imovel = get_object_or_404(Imovel, pk=imovel_id)
+    imovel = get_object_or_404(Imovel, pk=imovel_id, status=Imovel.StatusImovel.DISPONIVEL)
 
     if request.method != 'POST':
         return redirect('imovelpublico', imovel_id=imovel.id)
@@ -148,12 +151,29 @@ def registrarinteresse(request, imovel_id):
         interesse.mensagem = mensagem_interesse
         interesse.save(update_fields=['mensagem', 'atualizado_em'])
 
-    if criado:
-        messages.success(request, 'Seu interesse foi registrado. Agora voce pode aguardar o proximo contato da plataforma.')
-    else:
-        messages.info(request, 'Voce ja tinha registrado interesse neste imovel. Atualizamos sua mensagem.')
+    conversa, conversa_criada = Conversa.objects.get_or_create(
+        imovel=imovel,
+        proprietario=imovel.proprietario,
+        locatario=request.user,
+    )
 
-    return redirect('imovelpublico', imovel_id=imovel.id)
+    if mensagem_interesse:
+        mensagem = Mensagem.objects.create(
+            conversa=conversa,
+            remetente=request.user,
+            texto=mensagem_interesse,
+        )
+        conversa.ultima_mensagem_em = mensagem.criada_em
+        conversa.save(update_fields=['ultima_mensagem_em', 'atualizada_em'])
+
+    if criado:
+        messages.success(request, 'Seu interesse foi registrado. Voce ja pode conversar com o proprietario.')
+    elif conversa_criada:
+        messages.success(request, 'Abrimos uma conversa com o proprietario para este imovel.')
+    else:
+        messages.info(request, 'Voce ja tinha registrado interesse neste imovel. A conversa esta aberta.')
+
+    return redirect('chat:conversa', conversa_id=conversa.id)
 
 
 @proprietario_required

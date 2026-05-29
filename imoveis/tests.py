@@ -6,6 +6,8 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
+from chat.models import Conversa, Mensagem
+
 from .models import Imovel, ImovelFoto, InteresseImovel
 
 
@@ -418,12 +420,21 @@ class ImovelPublicoTests(TestCase):
             follow=True,
         )
 
-        self.assertRedirects(response, reverse('imovelpublico', args=[self.imovel.id]))
         self.assertEqual(InteresseImovel.objects.count(), 1)
         interesse = InteresseImovel.objects.get()
+        conversa = Conversa.objects.get()
+        mensagem = Mensagem.objects.get()
+
+        self.assertRedirects(response, reverse('chat:conversa', args=[conversa.id]))
         self.assertEqual(interesse.imovel, self.imovel)
         self.assertEqual(interesse.locatario, self.locatario)
         self.assertEqual(interesse.mensagem, 'Tenho interesse em visitar ainda esta semana.')
+        self.assertEqual(conversa.imovel, self.imovel)
+        self.assertEqual(conversa.proprietario, self.proprietario)
+        self.assertEqual(conversa.locatario, self.locatario)
+        self.assertEqual(mensagem.conversa, conversa)
+        self.assertEqual(mensagem.remetente, self.locatario)
+        self.assertEqual(mensagem.texto, 'Tenho interesse em visitar ainda esta semana.')
         self.assertContains(response, 'Seu interesse foi registrado')
 
     def test_locatario_pode_atualizar_interesse_existente(self):
@@ -440,11 +451,15 @@ class ImovelPublicoTests(TestCase):
             follow=True,
         )
 
-        self.assertRedirects(response, reverse('imovelpublico', args=[self.imovel.id]))
         self.assertEqual(InteresseImovel.objects.count(), 1)
         interesse = InteresseImovel.objects.get()
+        conversa = Conversa.objects.get()
+
+        self.assertRedirects(response, reverse('chat:conversa', args=[conversa.id]))
         self.assertEqual(interesse.mensagem, 'Consigo visitar no sabado pela manha.')
-        self.assertContains(response, 'Voce ja tinha registrado interesse neste imovel')
+        self.assertEqual(Mensagem.objects.count(), 1)
+        self.assertEqual(Mensagem.objects.get().texto, 'Consigo visitar no sabado pela manha.')
+        self.assertContains(response, 'Abrimos uma conversa com o proprietario')
 
     def test_proprietario_nao_pode_registrar_interesse_no_proprio_imovel(self):
         self.client.force_login(self.proprietario)

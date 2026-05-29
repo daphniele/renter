@@ -42,7 +42,7 @@
                         {% csrf_token %}
                         <textarea name="mensagem_interesse" rows="4" class="w-full rounded-[1.25rem] border border-white/20 bg-white/95 px-4 py-4 text-sm font-medium text-on-surface placeholder:text-outline focus:border-white focus:ring-4 focus:ring-white/10" placeholder="Escreva uma mensagem curta para demonstrar seu interesse.">{{ interesse_existente.mensagem|default:'' }}</textarea>
                         <button type="submit" class="inline-flex w-full items-center justify-center rounded-full bg-secondary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-on-secondary transition hover:bg-on-secondary-container">
-                            {% if interesse_existente %}Atualizar interesse{% else %}Quero alugar este imovel{% endif %}
+                            {% if interesse_existente %}Abrir conversa{% else %}Registrar interesse e conversar{% endif %}
                         </button>
                     </form>
                     {% else %}

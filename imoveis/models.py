@@ -5,6 +5,10 @@ from cloudinary.models import CloudinaryField
 
 
 class Imovel(models.Model):
+    class StatusImovel(models.TextChoices):
+        DISPONIVEL = 'DISPONIVEL', 'Disponivel'
+        LOCADO = 'LOCADO', 'Locado'
+
     class TipoImovel(models.TextChoices):
         APARTAMENTO = 'APARTAMENTO', 'Apartamento'
         CASA = 'CASA', 'Casa'
@@ -77,6 +81,12 @@ class Imovel(models.Model):
         on_delete=models.CASCADE,
         related_name='imoveis',
         verbose_name='proprietario',
+    )
+    status = models.CharField(
+        'status',
+        max_length=20,
+        choices=StatusImovel.choices,
+        default=StatusImovel.DISPONIVEL,
     )
     titulo = models.CharField('titulo', max_length=255)
     descricao = models.TextField('descricao')
