@@ -213,11 +213,15 @@
                     {% endfor %}
                 </div>
 
-                <div class="relative h-48 overflow-hidden rounded-xl bg-surface-container-high">
-                    <img class="h-full w-full object-cover opacity-50" data-alt="stylized map of a residential area with clean lines and soft grey and blue tones showing streets and blocks" data-location="Chapeco, SC" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQYeGF7Y24Pbp3jnNbzeG6cEQBCnUfgElprWwpcyOvYeWYV7F53aVMPUN6-f-4lYp681ByoE8aFO8t26iL1HPzHXB2wC0uGaNoOOvNK4Q-zX_YhoFZk6VlFqg8KCBjUPgzGW5nne_oxFjO6YfTxneRjZhSK_c_TxXxQVDDMFW7ArSmOIRYScswMQ2_kr9LLZA5wY0xIBRWSQsCGSwDBRPjQSh_-rf4PYKFVsCm8I_gMumKzDBU_iRykqhm_j29yrrL-pygPLbk1XHJ" />
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">location_on</span>
-                    </div>
+                <div class="relative h-48 overflow-hidden rounded-xl bg-surface-container-high shadow-sm">
+                    <iframe
+                        id="mapa-localizacao-imovel"
+                        class="h-full w-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps?q={{ form.endereco_completo.value|default:'Chapeco, SC'|urlencode }}&output=embed"
+                        title="Mapa da localizacao do imovel"
+                    ></iframe>
                 </div>
             </div>
         </section>
@@ -303,4 +307,32 @@
         </div>
     </form>
 </main>
+
+<script>
+    (function () {
+        const enderecoInput = document.getElementById('{{ form.endereco_completo.id_for_label }}');
+        const mapa = document.getElementById('mapa-localizacao-imovel');
+        const localizacaoPadrao = 'Chapeco, SC';
+        let atualizacaoPendente;
+
+        if (!enderecoInput || !mapa) {
+            return;
+        }
+
+        function montarConsulta() {
+            const endereco = enderecoInput.value.trim();
+            return endereco || localizacaoPadrao;
+        }
+
+        function atualizarMapa() {
+            const consulta = encodeURIComponent(montarConsulta());
+            mapa.src = 'https://www.google.com/maps?q=' + consulta + '&output=embed';
+        }
+
+        enderecoInput.addEventListener('input', function () {
+            window.clearTimeout(atualizacaoPendente);
+            atualizacaoPendente = window.setTimeout(atualizarMapa, 600);
+        });
+    })();
+</script>
 {% endblock %}

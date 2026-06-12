@@ -102,6 +102,8 @@ class ContratoPorConversaTests(TestCase):
 
         self.assertContains(response, contrato.numero_contrato)
         self.assertContains(response, 'Salvar alteracoes')
+        self.assertContains(response, 'https://www.google.com/maps?q=')
+        self.assertContains(response, 'output=embed')
 
     def test_publicar_contrato_notifica_locatario_no_chat(self):
         contrato = self._criar_rascunho()

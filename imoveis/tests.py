@@ -230,6 +230,17 @@ class CadastroImovelTests(TestCase):
         self.assertIn('descricao', response.context['form'].errors)
         self.assertIn('aluguel_mensal', response.context['form'].errors)
 
+    def test_cadastro_exibe_mapa_do_google_para_localizacao(self):
+        self.client.force_login(self.proprietario)
+
+        response = self.client.get(reverse('cadastroimoveis'))
+
+        self.assertContains(response, 'id="mapa-localizacao-imovel"')
+        self.assertContains(response, 'https://www.google.com/maps?q=')
+        self.assertContains(response, 'output=embed')
+        self.assertContains(response, 'Chapeco')
+        self.assertContains(response, 'atualizarMapa')
+
     def test_proprietario_visualiza_detalhes_do_proprio_imovel(self):
         imovel = Imovel.objects.create(
             proprietario=self.proprietario,

@@ -4,8 +4,14 @@ from .models import ContratoLocacao
 
 
 class ContratoLocacaoForm(forms.ModelForm):
-    inline_class = 'border-0 border-b border-outline-variant bg-transparent p-0 font-semibold focus:border-primary focus:ring-0'
-    box_class = 'w-full rounded-lg border-outline-variant bg-surface-container-low focus:border-primary focus:ring-primary'
+    inline_class = (
+        'min-h-11 rounded-lg border border-outline-variant/70 bg-white px-3 py-2 '
+        'text-sm font-semibold shadow-sm transition focus:border-primary focus:ring-4 focus:ring-primary/10'
+    )
+    box_class = (
+        'w-full rounded-lg border border-outline-variant/70 bg-white px-4 py-3 text-sm font-semibold '
+        'shadow-sm transition focus:border-primary focus:ring-4 focus:ring-primary/10'
+    )
 
     def __init__(self, *args, **kwargs):
         disabled = kwargs.pop('disabled', False)
@@ -27,13 +33,13 @@ class ContratoLocacaoForm(forms.ModelForm):
             field.widget.attrs['class'] = css_class
             field.disabled = disabled
 
-        self.fields['valor_aluguel'].widget.attrs['class'] += ' w-32 text-lg font-bold'
+        self.fields['valor_aluguel'].widget.attrs['class'] += ' w-36 text-lg font-bold'
         self.fields['multa_atraso_percentual'].widget.attrs['class'] += ' w-16'
         self.fields['juros_dia_percentual'].widget.attrs['class'] += ' w-20'
         self.fields['frequencia_reajuste_meses'].widget.attrs['class'] += ' w-16'
         self.fields['observacoes'].widget.attrs['class'] = (
-            'w-full rounded-lg border-outline-variant bg-surface-container-low p-4 text-sm '
-            'focus:border-primary focus:ring-primary'
+            'w-full rounded-lg border border-outline-variant/70 bg-white p-4 text-sm font-medium shadow-sm '
+            'transition focus:border-primary focus:ring-4 focus:ring-primary/10'
         )
 
     class Meta:
