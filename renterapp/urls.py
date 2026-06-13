@@ -16,6 +16,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+from . import error_views
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,3 +27,9 @@ urlpatterns = [
     path('', include(arg='siterenter.urls')),
     path('', include(arg='imoveis.urls')),
 ]
+
+
+handler400 = error_views.erro_400
+handler403 = error_views.erro_403
+handler404 = error_views.erro_404
+handler500 = error_views.erro_500

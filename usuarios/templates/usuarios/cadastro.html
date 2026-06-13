@@ -16,7 +16,7 @@
                     Escolha seu papel e comece com uma conta mais bem estruturada.
                 </h1>
                 <p class="relative z-10 mt-5 text-base leading-7 text-on-surface-variant">
-                    O cadastro agora orienta melhor quem esta entrando para anunciar e quem esta entrando para explorar a plataforma.
+                    O cadastro agora orienta melhor quem está entrando para anunciar e quem está entrando para explorar a plataforma.
                 </p>
 
                 <div class="relative z-10 mt-8 space-y-4">
@@ -24,8 +24,8 @@
                         <div class="flex items-start gap-4">
                             <span class="material-symbols-outlined rounded-2xl bg-primary-fixed px-3 py-3 text-primary">apartment</span>
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Proprietario</p>
-                                <p class="mt-2 text-sm leading-6 text-on-surface-variant">Pode acessar as paginas protegidas de anuncio e iniciar o cadastro completo do imovel.</p>
+                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Proprietário</p>
+                                <p class="mt-2 text-sm leading-6 text-on-surface-variant">Pode acessar as páginas protegidas de anúncio e iniciar o cadastro completo do imóvel.</p>
                             </div>
                         </div>
                     </div>
@@ -33,8 +33,8 @@
                         <div class="flex items-start gap-4">
                             <span class="material-symbols-outlined rounded-2xl bg-secondary-fixed px-3 py-3 text-secondary">travel_explore</span>
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Locatario</p>
-                                <p class="mt-2 text-sm leading-6 text-on-surface-variant">Ja entra na jornada da Renter e fica pronto para busca, favoritos e proximos fluxos.</p>
+                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Locatário</p>
+                                <p class="mt-2 text-sm leading-6 text-on-surface-variant">Já entra na jornada da Renter e fica pronto para busca, favoritos e próximos fluxos.</p>
                             </div>
                         </div>
                     </div>
@@ -43,8 +43,8 @@
                 <div class="relative z-10 mt-8 rounded-[1.5rem] bg-primary px-6 py-5 text-white">
                     <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-primary-fixed">O que muda aqui</p>
                     <ul class="mt-4 space-y-3 text-sm leading-6 text-white/90">
-                        <li>Cadastro guiado com papel definido desde o inicio.</li>
-                        <li>Autenticacao por email com estrutura pronta para crescer.</li>
+                        <li>Cadastro guiado com papel definido desde o início.</li>
+                        <li>Autenticação por email com estrutura pronta para crescer.</li>
                         <li>Fluxo mais claro para quem realmente vai anunciar.</li>
                     </ul>
                 </div>
@@ -55,7 +55,7 @@
                     <div>
                         <p class="text-xs font-bold uppercase tracking-[0.24em] text-secondary">Cadastro</p>
                         <h2 class="mt-3 font-headline text-3xl font-extrabold tracking-tight text-primary md:text-[2.2rem]">Abra sua conta na Renter</h2>
-                        <p class="mt-3 max-w-xl text-sm leading-6 text-on-surface-variant">Preencha os dados abaixo para entrar com uma base mais organizada e pronta para os proximos modulos.</p>
+                        <p class="mt-3 max-w-xl text-sm leading-6 text-on-surface-variant">Preencha os dados abaixo para entrar com uma base mais organizada e pronta para os próximos módulos.</p>
                     </div>
                     <div class="rounded-[1.25rem] bg-surface-container-low px-4 py-3">
                         <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Onboarding</p>
@@ -106,7 +106,7 @@
                     </div>
 
                     <div class="rounded-[1.5rem] bg-surface-container-low p-5 md:p-6">
-                        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-secondary">Seguranca</p>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-secondary">Segurança</p>
                         <div class="mt-4 grid gap-5 md:grid-cols-2">
                             <div>
                                 <label for="{{ form.password1.id_for_label }}" class="mb-2 block text-sm font-semibold text-on-surface-variant">{{ form.password1.label }}</label>
@@ -141,8 +141,8 @@
                 </form>
 
                 <div class="mt-8 rounded-[1.5rem] bg-surface-container-low p-5">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-secondary">Ja faz parte?</p>
-                    <p class="mt-2 text-sm leading-6 text-on-surface-variant">Se sua conta ja existe, entre e continue exatamente de onde voce parou.</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-secondary">Já faz parte?</p>
+                    <p class="mt-2 text-sm leading-6 text-on-surface-variant">Se sua conta já existe, entre e continue exatamente de onde você parou.</p>
                     <a href="{% url 'usuarios:entrar' %}{% if next_url %}?next={{ next_url|urlencode }}{% endif %}" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary transition hover:gap-3">
                         Ir para login
                         <span class="material-symbols-outlined text-base">arrow_forward</span>

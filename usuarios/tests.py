@@ -48,7 +48,7 @@ class AutenticacaoFlowTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Ja existe uma conta cadastrada com este email.')
+        self.assertContains(response, 'Já existe uma conta cadastrada com este e-mail.')
 
     def test_cadastro_com_senhas_diferentes_falha(self):
         response = self.client.post(
@@ -64,7 +64,7 @@ class AutenticacaoFlowTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'As senhas informadas nao coincidem.')
+        self.assertContains(response, 'As senhas informadas não coincidem.')
 
     def test_login_valido_respeita_next(self):
         self.UserModel.objects.create_user(
@@ -100,7 +100,7 @@ class AutenticacaoFlowTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Email ou senha invalidos.')
+        self.assertContains(response, 'E-mail ou senha inválidos.')
 
     def test_logout_encerra_sessao(self):
         usuario = self.UserModel.objects.create_user(
@@ -218,7 +218,7 @@ class AutenticacaoFlowTests(TestCase):
         response = self.client.get(reverse('usuarios:minha_conta'))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Meus anuncios')
+        self.assertContains(response, 'Meus anúncios')
         self.assertContains(response, 'Cobertura com terraco')
         self.assertNotContains(response, 'Casa de outro usuario')
 
@@ -234,5 +234,5 @@ class AutenticacaoFlowTests(TestCase):
         response = self.client.get(reverse('usuarios:minha_conta'))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Nenhum anuncio ainda')
+        self.assertContains(response, 'Nenhum anúncio ainda')
         self.assertContains(response, reverse('cadastroimoveis'))

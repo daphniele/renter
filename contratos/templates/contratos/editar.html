@@ -11,364 +11,293 @@
     <div class="mx-auto w-full max-w-6xl">
     {% endif %}
 
-        <section class="overflow-hidden rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest shadow-[0_28px_90px_rgba(0,35,111,0.08)]">
-            <div class="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
+        <section class="overflow-hidden rounded-[2rem] border border-outline-variant/40 bg-white shadow-[0_28px_90px_rgba(0,35,111,0.08)]">
+            <header class="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
                 <div class="relative bg-primary px-6 py-8 text-white sm:px-8 md:p-10">
                     <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary-container"></div>
                     <div class="relative z-10">
                         <div class="flex flex-wrap items-center gap-3">
-                            <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">
+                            <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[11px] font-bold uppercase text-primary-fixed ring-1 ring-white/15">
                                 <span class="material-symbols-outlined text-base">contract</span>
                                 {{ contrato.get_status_display }}
                             </span>
-                            <span class="rounded-full border border-white/20 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">
+                            <span class="rounded-full border border-white/20 px-4 py-2 text-[11px] font-bold uppercase text-primary-fixed">
                                 {{ contrato.numero_contrato }}
                             </span>
                         </div>
 
                         <h1 class="mt-8 max-w-3xl font-headline text-3xl font-extrabold leading-tight text-white md:text-5xl">
-                            Contrato de locacao residencial
+                            Contrato de Locação Residencial
                         </h1>
                         <p class="mt-4 max-w-2xl text-sm leading-7 text-primary-fixed md:text-base">
-                            Revise prazos, valores, garantias e vistoria em uma versao organizada para as duas partes.
+                            Instrumento particular de locação com dados das partes, imóvel e condições principais em um único documento.
                         </p>
 
                         <div class="mt-8 grid gap-3 sm:grid-cols-3">
                             <div class="rounded-[1.25rem] bg-white/10 px-5 py-4 ring-1 ring-white/15">
-                                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">Inicio</p>
+                                <p class="text-[11px] font-bold uppercase text-primary-fixed">Início</p>
                                 <p class="mt-2 font-headline text-xl font-extrabold">{{ contrato.data_inicio|date:"d/m/Y" }}</p>
                             </div>
                             <div class="rounded-[1.25rem] bg-white/10 px-5 py-4 ring-1 ring-white/15">
-                                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">Termino</p>
+                                <p class="text-[11px] font-bold uppercase text-primary-fixed">Término</p>
                                 <p class="mt-2 font-headline text-xl font-extrabold">{{ contrato.data_fim|date:"d/m/Y" }}</p>
                             </div>
                             <div class="rounded-[1.25rem] bg-white/10 px-5 py-4 ring-1 ring-white/15">
-                                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">Aluguel</p>
+                                <p class="text-[11px] font-bold uppercase text-primary-fixed">Aluguel</p>
                                 <p class="mt-2 font-headline text-xl font-extrabold">R$ {{ contrato.valor_aluguel }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex flex-col justify-between gap-6 bg-surface-container-low px-6 py-8 sm:px-8 md:p-10">
+                <div class="flex flex-col bg-surface-container-low px-6 py-8 sm:px-8 md:p-10">
                     <div>
-                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-secondary">Imovel</p>
+                        <p class="text-[11px] font-bold uppercase text-secondary">Imóvel</p>
                         <h2 class="mt-3 font-headline text-2xl font-extrabold text-primary">{{ contrato.titulo_imovel_snapshot }}</h2>
                         <p class="mt-3 text-sm leading-6 text-on-surface-variant">{{ contrato.endereco_imovel_snapshot }}</p>
                     </div>
-                    <div class="min-h-64 overflow-hidden rounded-[1.5rem] border border-outline-variant/50 bg-surface-container-high shadow-sm">
+                    <div class="mt-6 min-h-64 overflow-hidden rounded-[1.5rem] border border-outline-variant/50 bg-surface-container-high shadow-sm">
                         <iframe
                             class="h-64 w-full border-0"
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"
                             src="https://www.google.com/maps?q={{ contrato.endereco_imovel_snapshot|urlencode }}&output=embed"
-                            title="Mapa da localizacao do imovel"
+                            title="Mapa da localização do imóvel"
                         ></iframe>
                     </div>
                 </div>
+            </header>
+
+            <section class="grid gap-4 border-b border-outline-variant/40 bg-white px-6 py-6 sm:px-10 md:grid-cols-2">
+                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-surface-container-lowest p-6 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined rounded-full bg-primary-fixed p-3 text-primary">person</span>
+                        <p class="text-[11px] font-bold uppercase text-outline">Locador</p>
+                    </div>
+                    <p class="mt-5 font-headline text-lg font-extrabold text-primary">{{ contrato.proprietario_nome_snapshot }}</p>
+                    <p class="mt-1 break-words text-sm text-on-surface-variant">{{ contrato.proprietario_email_snapshot }}</p>
+                </article>
+
+                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-surface-container-lowest p-6 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined rounded-full bg-secondary-container p-3 text-secondary">badge</span>
+                        <p class="text-[11px] font-bold uppercase text-outline">Locatário</p>
+                    </div>
+                    <p class="mt-5 font-headline text-lg font-extrabold text-primary">{{ contrato.locatario_nome_snapshot }}</p>
+                    <p class="mt-1 break-words text-sm text-on-surface-variant">{{ contrato.locatario_email_snapshot }}</p>
+                </article>
+            </section>
+
+            {% if form.non_field_errors %}
+            <div class="mx-6 mt-6 rounded-lg border border-error/20 bg-error-container px-5 py-4 text-sm font-semibold text-on-error-container sm:mx-10">
+                {{ form.non_field_errors }}
             </div>
-        </section>
-
-        {% if form.non_field_errors %}
-        <section class="mt-6 rounded-[1.25rem] border border-error/20 bg-error-container px-5 py-4 text-sm font-semibold text-on-error-container">
-            {{ form.non_field_errors }}
-        </section>
-        {% endif %}
-
-        {% if not pode_editar and not pode_revisar %}
-        <section class="mt-6 rounded-[1.25rem] border border-primary-fixed-dim/40 bg-primary-fixed/50 px-5 py-4 text-sm font-semibold text-on-primary-fixed-variant">
-            {% if contrato.status == 'PENDENTE_ASSINATURA' %}
-            Contrato enviado ao locatario. Aguarde aprovacao ou pedido de alteracoes.
-            {% elif contrato.status == 'ALTERACOES_SOLICITADAS' %}
-            Alteracoes solicitadas. O proprietario esta preparando uma nova versao.
-            {% elif contrato.status == 'ATIVO' %}
-            Contrato aprovado. O documento esta bloqueado para novas alteracoes.
-            {% elif contrato.status == 'APROVADO_LOCATARIO' %}
-            Contrato aprovado pelo locatario. Revise e confirme a aprovacao final para concluir a locacao.
-            {% else %}
-            Contrato em modo de visualizacao.
             {% endif %}
-        </section>
-        {% endif %}
 
-        <section class="mt-6 grid gap-4 md:grid-cols-3">
-            <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <span class="material-symbols-outlined rounded-full bg-primary-fixed p-3 text-primary">person</span>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-outline">Locador</p>
-                </div>
-                <p class="mt-5 font-headline text-lg font-extrabold text-primary">{{ contrato.proprietario_nome_snapshot }}</p>
-                <p class="mt-1 break-words text-sm text-on-surface-variant">{{ contrato.proprietario_email_snapshot }}</p>
-            </article>
-            <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <span class="material-symbols-outlined rounded-full bg-secondary-container p-3 text-secondary">badge</span>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-outline">Locatario</p>
-                </div>
-                <p class="mt-5 font-headline text-lg font-extrabold text-primary">{{ contrato.locatario_nome_snapshot }}</p>
-                <p class="mt-1 break-words text-sm text-on-surface-variant">{{ contrato.locatario_email_snapshot }}</p>
-            </article>
-            <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <span class="material-symbols-outlined rounded-full bg-surface-container-high p-3 text-primary">home_pin</span>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-outline">Referencia</p>
-                </div>
-                <p class="mt-5 font-headline text-lg font-extrabold text-primary">{{ contrato.numero_contrato }}</p>
-                <p class="mt-1 text-sm text-on-surface-variant">{{ contrato.get_status_display }}</p>
-            </article>
-        </section>
-
-        <section class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div class="space-y-5">
-                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-sm font-extrabold text-white">1</span>
-                        <div>
-                            <h2 class="font-headline text-xl font-extrabold text-primary">Objeto da locacao</h2>
-                            <p class="mt-3 text-sm leading-7 text-on-surface-variant">O objeto deste contrato e a locacao do imovel residencial situado no endereco descrito no cabecalho deste instrumento, em perfeitas condicoes de uso e habitabilidade.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-sm font-extrabold text-white">2</span>
-                        <div class="w-full">
-                            <h2 class="font-headline text-xl font-extrabold text-primary">Prazo</h2>
-                            <div class="mt-5 grid gap-4 md:grid-cols-2">
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Data de inicio
-                                    <span class="mt-2 block">{{ form.data_inicio }}</span>
-                                </label>
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Data de fim
-                                    <span class="mt-2 block">{{ form.data_fim }}</span>
-                                </label>
-                            </div>
-                            <div class="mt-3 text-sm text-error">{{ form.data_inicio.errors }}{{ form.data_fim.errors }}</div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-sm font-extrabold text-white">3</span>
-                        <div class="w-full">
-                            <h2 class="font-headline text-xl font-extrabold text-primary">Valores</h2>
-                            <div class="mt-5 grid gap-4 md:grid-cols-3">
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Aluguel mensal
-                                    <span class="mt-2 flex items-center gap-2 text-on-surface"><span class="text-sm font-extrabold text-primary">R$</span>{{ form.valor_aluguel }}</span>
-                                </label>
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Condominio
-                                    <span class="mt-2 block">{{ form.valor_condominio }}</span>
-                                </label>
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    IPTU
-                                    <span class="mt-2 block">{{ form.valor_iptu }}</span>
-                                </label>
-                            </div>
-                            <div class="mt-3 text-sm text-error">{{ form.valor_aluguel.errors }}{{ form.valor_condominio.errors }}{{ form.valor_iptu.errors }}</div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-sm font-extrabold text-white">4</span>
-                        <div class="w-full">
-                            <h2 class="font-headline text-xl font-extrabold text-primary">Pagamento e atraso</h2>
-                            <div class="mt-5 grid gap-4 md:grid-cols-3">
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Dia de vencimento
-                                    <span class="mt-2 block">{{ form.dia_vencimento }}</span>
-                                </label>
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Multa por atraso (%)
-                                    <span class="mt-2 block">{{ form.multa_atraso_percentual }}</span>
-                                </label>
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Juros ao dia (%)
-                                    <span class="mt-2 block">{{ form.juros_dia_percentual }}</span>
-                                </label>
-                            </div>
-                            <div class="mt-3 text-sm text-error">{{ form.dia_vencimento.errors }}{{ form.multa_atraso_percentual.errors }}{{ form.juros_dia_percentual.errors }}</div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-sm font-extrabold text-white">5</span>
-                        <div class="w-full">
-                            <h2 class="font-headline text-xl font-extrabold text-primary">Garantia</h2>
-                            <div class="mt-5 grid gap-4 md:grid-cols-2">
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Modalidade
-                                    <span class="mt-2 block">{{ form.tipo_garantia }}</span>
-                                </label>
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Valor caucao
-                                    <span class="mt-2 block">{{ form.valor_caucao }}</span>
-                                </label>
-                            </div>
-                            <div class="mt-3 text-sm text-error">{{ form.tipo_garantia.errors }}{{ form.valor_caucao.errors }}</div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-sm font-extrabold text-white">6</span>
-                        <div class="w-full">
-                            <h2 class="font-headline text-xl font-extrabold text-primary">Reajuste</h2>
-                            <div class="mt-5 grid gap-4 md:grid-cols-2">
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Frequencia em meses
-                                    <span class="mt-2 block">{{ form.frequencia_reajuste_meses }}</span>
-                                </label>
-                                <label class="block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                    Indice
-                                    <span class="mt-2 block">{{ form.indice_reajuste }}</span>
-                                </label>
-                            </div>
-                            <p class="mt-4 text-sm leading-7 text-on-surface-variant">O valor do aluguel sera reajustado anualmente conforme a frequencia e o indice definidos acima, ou outro que venha a substitui-lo.</p>
-                            <div class="mt-3 text-sm text-error">{{ form.frequencia_reajuste_meses.errors }}{{ form.indice_reajuste.errors }}</div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-sm font-extrabold text-white">7</span>
-                        <div class="w-full">
-                            <h2 class="font-headline text-xl font-extrabold text-primary">Vistoria</h2>
-                            <p class="mt-3 text-sm leading-7 text-on-surface-variant">A vistoria detalhada do imovel e parte integrante deste contrato, registrando o estado de conservacao e funcionamento de todas as instalacoes.</p>
-                            <label class="mt-5 block text-xs font-bold uppercase tracking-[0.16em] text-outline">
-                                Observacoes da vistoria
-                                <span class="mt-2 block">{{ form.observacoes }}</span>
-                            </label>
-                            <div class="mt-3 text-sm text-error">{{ form.observacoes.errors }}</div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-primary text-sm font-extrabold text-white">8</span>
-                        <div>
-                            <h2 class="font-headline text-xl font-extrabold text-primary">Assinatura eletronica</h2>
-                            <p class="mt-3 text-sm leading-7 text-on-surface-variant">As partes concordam que este contrato sera assinado por meio eletronico, em conformidade com a MP no 2.200-2/2001, tendo plena validade juridica.</p>
-                        </div>
-                    </div>
-                </article>
+            {% if not pode_editar and not pode_revisar %}
+            <div class="mx-6 mt-6 rounded-lg border border-primary-fixed-dim/40 bg-primary-fixed/50 px-5 py-4 text-sm font-semibold text-on-primary-fixed-variant sm:mx-10">
+                {% if contrato.status == 'PENDENTE_ASSINATURA' %}
+                Contrato enviado ao locatário. Aguarde aprovação ou pedido de alterações.
+                {% elif contrato.status == 'ALTERACOES_SOLICITADAS' %}
+                Alterações solicitadas. O proprietário está preparando uma nova versão.
+                {% elif contrato.status == 'ATIVO' %}
+                Contrato aprovado. O documento está bloqueado para novas alterações.
+                {% elif contrato.status == 'APROVADO_LOCATARIO' %}
+                Contrato aprovado pelo locatário. Revise e confirme a aprovação final para concluir a locação.
+                {% else %}
+                Contrato em modo de visualização.
+                {% endif %}
             </div>
+            {% endif %}
 
-            <aside class="space-y-5 lg:sticky lg:top-28 lg:self-start">
-                <section class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-outline">Resumo</p>
-                    <div class="mt-5 space-y-4 text-sm">
-                        <div class="flex items-center justify-between gap-4">
-                            <span class="text-on-surface-variant">Status</span>
-                            <span class="font-bold text-primary">{{ contrato.get_status_display }}</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-4">
-                            <span class="text-on-surface-variant">Vencimento</span>
-                            <span class="font-bold text-primary">Dia {{ contrato.dia_vencimento }}</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-4">
-                            <span class="text-on-surface-variant">Garantia</span>
-                            <span class="font-bold text-primary">{{ contrato.get_tipo_garantia_display }}</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-4">
-                            <span class="text-on-surface-variant">Reajuste</span>
-                            <span class="font-bold text-primary">{{ contrato.get_indice_reajuste_display }}</span>
-                        </div>
+            <article class="contract-text space-y-7 px-6 py-8 text-[15px] leading-8 text-on-surface sm:px-10 sm:py-10">
+                <p>
+                    Pelo presente instrumento particular, de um lado
+                    <strong>{{ contrato.proprietario_nome_snapshot }}</strong>,
+                    inscrito pelo e-mail <strong>{{ contrato.proprietario_email_snapshot }}</strong>,
+                    doravante denominado <strong>LOCADOR</strong>; e, de outro lado,
+                    <strong>{{ contrato.locatario_nome_snapshot }}</strong>,
+                    inscrito pelo e-mail <strong>{{ contrato.locatario_email_snapshot }}</strong>,
+                    doravante denominado <strong>LOCATÁRIO</strong>, resolvem firmar o presente contrato de locação residencial.
+                </p>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-extrabold text-primary">1. Do imóvel</h2>
+                    <p>
+                        O LOCADOR dá em locação ao LOCATÁRIO o imóvel
+                        <strong>{{ contrato.titulo_imovel_snapshot }}</strong>, situado em
+                        <strong>{{ contrato.endereco_imovel_snapshot }}</strong>, em condições adequadas de uso, conservação e habitabilidade.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-extrabold text-primary">2. Do prazo da locação</h2>
+                    <p>
+                        A locação terá início em
+                        <span class="inline-field">{{ form.data_inicio }}</span>
+                        e término em
+                        <span class="inline-field">{{ form.data_fim }}</span>,
+                        salvo renovação por acordo escrito entre as partes.
+                    </p>
+                    <div class="mt-2 text-sm leading-6 text-error">{{ form.data_inicio.errors }}{{ form.data_fim.errors }}</div>
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-extrabold text-primary">3. Do aluguel e encargos</h2>
+                    <p>
+                        O LOCATÁRIO pagará ao LOCADOR o aluguel mensal de R$
+                        <span class="inline-field money-field">{{ form.valor_aluguel }}</span>,
+                        vencível todo dia
+                        <span class="inline-field short-field">{{ form.dia_vencimento }}</span>
+                        de cada mês.
+                    </p>
+                    <p class="mt-4">
+                        Além do aluguel, serão de responsabilidade do LOCATÁRIO os encargos de condomínio, estimados em R$
+                        <span class="inline-field money-field">{{ form.valor_condominio }}</span>
+                        e IPTU, estimado em R$
+                        <span class="inline-field money-field">{{ form.valor_iptu }}</span>
+                        quando aplicáveis ao imóvel.
+                    </p>
+                    <div class="mt-2 text-sm leading-6 text-error">
+                        {{ form.valor_aluguel.errors }}{{ form.valor_condominio.errors }}{{ form.valor_iptu.errors }}{{ form.dia_vencimento.errors }}
                     </div>
                 </section>
 
-                <section class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-outline">Assinaturas</p>
-                    <div class="mt-6 space-y-7">
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-extrabold text-primary">4. Do atraso no pagamento</h2>
+                    <p>
+                        Em caso de atraso, incidirá multa de
+                        <span class="inline-field short-field">{{ form.multa_atraso_percentual }}</span>%
+                        sobre o valor em aberto, acrescida de juros de
+                        <span class="inline-field short-field">{{ form.juros_dia_percentual }}</span>%
+                        ao dia até a quitação integral.
+                    </p>
+                    <div class="mt-2 text-sm leading-6 text-error">{{ form.multa_atraso_percentual.errors }}{{ form.juros_dia_percentual.errors }}</div>
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-extrabold text-primary">5. Da garantia locatícia</h2>
+                    <p>
+                        A presente locação contará com a modalidade de garantia
+                        <span class="inline-field select-field">{{ form.tipo_garantia }}</span>.
+                        Quando houver caução, o valor correspondente será de R$
+                        <span class="inline-field money-field">{{ form.valor_caucao }}</span>.
+                    </p>
+                    <div class="mt-2 text-sm leading-6 text-error">{{ form.tipo_garantia.errors }}{{ form.valor_caucao.errors }}</div>
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-extrabold text-primary">6. Do reajuste</h2>
+                    <p>
+                        O aluguel será reajustado a cada
+                        <span class="inline-field short-field">{{ form.frequencia_reajuste_meses }}</span>
+                        meses, pelo índice
+                        <span class="inline-field select-field">{{ form.indice_reajuste }}</span>,
+                        ou por outro índice legal que venha a substituí-lo.
+                    </p>
+                    <div class="mt-2 text-sm leading-6 text-error">{{ form.frequencia_reajuste_meses.errors }}{{ form.indice_reajuste.errors }}</div>
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-extrabold text-primary">7. Da vistoria e conservação</h2>
+                    <p>
+                        O LOCATÁRIO declara receber o imóvel em boas condições de uso, obrigando-se a conservá-lo e devolvê-lo no mesmo estado, ressalvado o desgaste natural.
+                    </p>
+                    <label class="mt-4 block">
+                        <span class="mb-2 block text-xs font-bold uppercase text-outline">Observações da vistoria</span>
+                        {{ form.observacoes }}
+                    </label>
+                    <div class="mt-2 text-sm leading-6 text-error">{{ form.observacoes.errors }}</div>
+                </section>
+
+                <section>
+                    <h2 class="mb-3 font-headline text-lg font-extrabold text-primary">8. Das assinaturas</h2>
+                    <p>
+                        As partes reconhecem a validade deste instrumento assinado por meio eletrônico, inclusive para fins de comprovação jurídica, nos termos da legislação aplicável.
+                    </p>
+                    <div class="mt-10 grid gap-8 sm:grid-cols-2">
                         <div>
                             <div class="h-px bg-outline-variant"></div>
-                            <p class="mt-3 font-headline text-sm font-extrabold text-primary">{{ contrato.proprietario_nome_snapshot|upper }}</p>
-                            <p class="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-outline">Locador</p>
+                            <p class="mt-3 text-sm font-extrabold text-primary">{{ contrato.proprietario_nome_snapshot|upper }}</p>
+                            <p class="text-xs font-bold uppercase text-outline">Locador</p>
                         </div>
                         <div>
                             <div class="h-px bg-outline-variant"></div>
-                            <p class="mt-3 font-headline text-sm font-extrabold text-primary">{{ contrato.locatario_nome_snapshot|upper }}</p>
-                            <p class="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-outline">Locatario</p>
+                            <p class="mt-3 text-sm font-extrabold text-primary">{{ contrato.locatario_nome_snapshot|upper }}</p>
+                            <p class="text-xs font-bold uppercase text-outline">Locatário</p>
                         </div>
                     </div>
                 </section>
-
-                <section class="rounded-[1.5rem] border border-outline-variant/40 bg-white p-4 shadow-sm">
-                    <div class="flex flex-col gap-3">
-                        {% if conversa %}
-                        <a href="{% url 'chat:conversa' conversa.id %}" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-on-surface-variant transition hover:bg-surface-container-low">
-                            <span class="material-symbols-outlined">arrow_back</span>
-                            Voltar ao chat
-                        </a>
-                        {% endif %}
-                        {% if pode_editar %}
-                        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-sm font-bold text-white shadow-[0_18px_40px_rgba(0,35,111,0.2)] transition hover:bg-primary-container active:scale-95">
-                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
-                            Salvar alteracoes
-                        </button>
-                        {% if pode_enviar_para_revisao %}
-                        <button type="submit" name="acao" value="publicar" class="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-4 text-sm font-bold text-white shadow-[0_18px_40px_rgba(0,108,73,0.18)] transition hover:bg-on-secondary-container active:scale-95">
-                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
-                            {{ texto_botao_publicar }}
-                        </button>
-                        {% endif %}
-                        {% endif %}
-                        {% if pode_aprovar_proprietario %}
-                        <form method="post" action="{% url 'contratos:aprovar_proprietario' contrato.id %}">
-                            {% csrf_token %}
-                            <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-4 text-sm font-bold text-white shadow-[0_18px_40px_rgba(0,108,73,0.18)] transition hover:bg-on-secondary-container active:scale-95">
-                                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
-                                Aprovar como proprietario
-                            </button>
-                        </form>
-                        {% endif %}
-                    </div>
-                </section>
-            </aside>
+            </article>
         </section>
 
-        {% if pode_revisar %}
-        <section class="mt-8 rounded-[1.5rem] border border-outline-variant/40 bg-white p-6 shadow-sm md:p-8">
-            <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined rounded-full bg-primary-fixed p-3 text-primary">rate_review</span>
-                <h2 class="font-headline text-xl font-extrabold text-primary">Revisao do locatario</h2>
-            </div>
-            <div class="mt-6 grid gap-4 lg:grid-cols-[1fr_auto]">
-                <form method="post" action="{% url 'contratos:solicitar_alteracoes' contrato.id %}" class="space-y-3">
-                    {% csrf_token %}
-                    <label for="texto-alteracoes" class="text-xs font-bold uppercase tracking-[0.16em] text-outline">Solicitar alteracoes</label>
-                    <textarea id="texto-alteracoes" name="texto" rows="4" class="w-full rounded-lg border border-outline-variant/70 bg-white p-4 text-sm shadow-sm transition focus:border-primary focus:ring-4 focus:ring-primary/10" placeholder="Escreva o que precisa ser ajustado no contrato..."></textarea>
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-surface-container-low px-6 py-3 text-sm font-bold text-primary transition hover:bg-primary-fixed">
-                        <span class="material-symbols-outlined">edit_note</span>
-                        Enviar pedido de alteracoes
-                    </button>
-                </form>
-                <form method="post" action="{% url 'contratos:aprovar' contrato.id %}" class="flex items-end">
-                    {% csrf_token %}
-                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-4 text-sm font-bold text-white shadow-[0_18px_40px_rgba(0,108,73,0.18)] transition hover:bg-on-secondary-container active:scale-95 lg:w-auto">
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-                        Aprovar contrato
-                    </button>
-                </form>
+        <section class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-outline-variant/50 bg-white p-4 shadow-sm">
+            {% if conversa %}
+            <a href="{% url 'chat:conversa' conversa.id %}" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-on-surface-variant transition hover:bg-surface-container-low">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Voltar ao chat
+            </a>
+            {% else %}
+            <span></span>
+            {% endif %}
+
+            <div class="flex flex-wrap items-center gap-3">
+                {% if pode_editar %}
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-white shadow-[0_18px_40px_rgba(0,35,111,0.2)] transition hover:bg-primary-container active:scale-95">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+                    Salvar alterações
+                </button>
+                {% if pode_enviar_para_revisao %}
+                <button type="submit" name="acao" value="publicar" class="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-bold text-white shadow-[0_18px_40px_rgba(0,108,73,0.18)] transition hover:bg-on-secondary-container active:scale-95">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                    {{ texto_botao_publicar }}
+                </button>
+                {% endif %}
+                {% endif %}
             </div>
         </section>
-        {% endif %}
 
     {% if pode_editar %}
     </form>
     {% else %}
     </div>
+    {% endif %}
+
+    {% if pode_aprovar_proprietario %}
+    <form method="post" action="{% url 'contratos:aprovar_proprietario' contrato.id %}" class="mx-auto mt-4 flex w-full max-w-6xl justify-end">
+        {% csrf_token %}
+        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-bold text-white shadow-[0_18px_40px_rgba(0,108,73,0.18)] transition hover:bg-on-secondary-container active:scale-95">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+            Aprovar como proprietário
+        </button>
+    </form>
+    {% endif %}
+
+    {% if pode_revisar %}
+    <section class="mx-auto mt-8 w-full max-w-6xl rounded-lg border border-outline-variant/50 bg-white p-6 shadow-sm md:p-8">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined rounded-full bg-primary-fixed p-3 text-primary">rate_review</span>
+            <h2 class="font-headline text-xl font-extrabold text-primary">Revisão do locatário</h2>
+        </div>
+        <div class="mt-6 grid gap-4 lg:grid-cols-[1fr_auto]">
+            <form method="post" action="{% url 'contratos:solicitar_alteracoes' contrato.id %}" class="space-y-3">
+                {% csrf_token %}
+                <label for="texto-alteracoes" class="text-xs font-bold uppercase text-outline">Solicitar alterações</label>
+                <textarea id="texto-alteracoes" name="texto" rows="4" class="w-full rounded-lg border border-outline-variant/70 bg-white p-4 text-sm shadow-sm transition focus:border-primary focus:ring-4 focus:ring-primary/10" placeholder="Escreva o que precisa ser ajustado no contrato..."></textarea>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-surface-container-low px-6 py-3 text-sm font-bold text-primary transition hover:bg-primary-fixed">
+                    <span class="material-symbols-outlined">edit_note</span>
+                    Enviar pedido de alterações
+                </button>
+            </form>
+            <form method="post" action="{% url 'contratos:aprovar' contrato.id %}" class="flex items-end">
+                {% csrf_token %}
+                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-4 text-sm font-bold text-white shadow-[0_18px_40px_rgba(0,108,73,0.18)] transition hover:bg-on-secondary-container active:scale-95 lg:w-auto">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Aprovar contrato
+                </button>
+            </form>
+        </div>
+    </section>
     {% endif %}
 </main>
 {% endblock %}

@@ -17,6 +17,7 @@ class ImovelForm(forms.ModelForm):
     class Meta:
         model = Imovel
         fields = [
+            'status',
             'titulo',
             'descricao',
             'tipo_imovel',
@@ -40,13 +41,14 @@ class ImovelForm(forms.ModelForm):
             'bairro',
         ]
         labels = {
-            'titulo': 'Titulo do imovel',
-            'descricao': 'Descricao',
-            'tipo_imovel': 'Tipo de imovel',
+            'status': 'Status',
+            'titulo': 'Título do imóvel',
+            'descricao': 'Descrição',
+            'tipo_imovel': 'Tipo de imóvel',
             'aluguel_mensal': 'Aluguel mensal (R$)',
-            'condominio': 'Condominio (R$)',
+            'condominio': 'Condomínio (R$)',
             'iptu': 'IPTU (R$)',
-            'area_m2': 'Area (m2)',
+            'area_m2': 'Área (m²)',
             'quartos': 'Quartos',
             'suites': 'Suites',
             'banheiros': 'Banheiros',
@@ -59,10 +61,11 @@ class ImovelForm(forms.ModelForm):
             'mobiliado': 'Mobiliado',
             'churrasqueira': 'Churrasqueira',
             'varanda': 'Varanda',
-            'endereco_completo': 'Endereco completo',
+            'endereco_completo': 'Endereço completo',
             'bairro': 'Bairro',
         }
         widgets = {
+            'status': forms.Select(attrs={'class': SELECT_CLASS}),
             'titulo': forms.TextInput(
                 attrs={
                     'class': INPUT_CLASS,
@@ -94,14 +97,34 @@ class ImovelForm(forms.ModelForm):
             'churrasqueira': forms.CheckboxInput(attrs={'class': CHECKBOX_CLASS}),
             'varanda': forms.CheckboxInput(attrs={'class': CHECKBOX_CLASS}),
             'endereco_completo': forms.TextInput(
-                attrs={'class': INPUT_CLASS, 'placeholder': 'Rua, numero, complemento'}
+                attrs={'class': INPUT_CLASS, 'placeholder': 'Rua, número, complemento'}
             ),
             'bairro': forms.Select(attrs={'class': SELECT_CLASS}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        status_editaveis = [
+            (Imovel.StatusImovel.DISPONIVEL, Imovel.StatusImovel.DISPONIVEL.label),
+            (Imovel.StatusImovel.INDISPONIVEL, Imovel.StatusImovel.INDISPONIVEL.label),
+        ]
+        if self.instance and self.instance.pk and self.instance.status == Imovel.StatusImovel.LOCADO:
+            self.fields['status'].choices = [
+                (Imovel.StatusImovel.LOCADO, Imovel.StatusImovel.LOCADO.label),
+            ]
+            self.fields['status'].disabled = True
+        else:
+            self.fields['status'].choices = status_editaveis
+        self.fields['status'].required = False
         self.fields['condominio'].required = False
         self.fields['iptu'].required = False
         self.fields['suites'].required = False
         self.fields['vagas'].required = False
+
+    def clean_status(self):
+        status = self.cleaned_data.get('status')
+        if status:
+            return status
+        if self.instance and self.instance.pk:
+            return self.instance.status
+        return Imovel.StatusImovel.DISPONIVEL

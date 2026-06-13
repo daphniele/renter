@@ -7,14 +7,14 @@
     <section class="mx-auto max-w-6xl">
         {% if fotos %}
         <div class="mb-8 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)]">
-            <div class="overflow-hidden rounded-[2rem] bg-surface-container-low shadow-xl">
-                <img src="{{ fotos.0.imagem.url }}" alt="{{ imovel.titulo }}" class="h-[26rem] w-full object-cover">
-            </div>
+            <button type="button" class="group block h-full w-full cursor-zoom-in overflow-hidden rounded-[2rem] bg-surface-container-low shadow-xl" data-carousel-src="{{ fotos.0.imagem.url }}" data-carousel-alt="{{ imovel.titulo }}">
+                <img src="{{ fotos.0.imagem.url }}" alt="{{ imovel.titulo }}" class="h-[26rem] w-full object-cover transition duration-300 group-hover:scale-105">
+            </button>
             <div class="grid grid-cols-2 gap-4">
                 {% for foto in fotos|slice:"1:5" %}
-                <div class="overflow-hidden rounded-[1.5rem] bg-surface-container-low shadow-sm">
-                    <img src="{{ foto.imagem.url }}" alt="Foto adicional {{ forloop.counter }} de {{ imovel.titulo }}" class="h-full w-full object-cover">
-                </div>
+                <button type="button" class="group block h-full w-full cursor-zoom-in overflow-hidden rounded-[1.5rem] bg-surface-container-low shadow-sm" data-carousel-src="{{ foto.imagem.url }}" data-carousel-alt="Foto adicional {{ forloop.counter }} de {{ imovel.titulo }}">
+                    <img src="{{ foto.imagem.url }}" alt="Foto adicional {{ forloop.counter }} de {{ imovel.titulo }}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105">
+                </button>
                 {% endfor %}
             </div>
         </div>
@@ -29,7 +29,7 @@
                 </div>
                 <div class="flex flex-col gap-3">
                     <a href="{% url 'editarimovel' imovel.id %}" class="inline-flex rounded-full bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-primary transition hover:bg-primary-fixed">
-                        Editar anuncio
+                        Editar anúncio
                     </a>
                     <a href="{% url 'usuarios:minha_conta' %}" class="inline-flex rounded-full bg-white/10 px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur transition hover:bg-white/20">
                         Voltar ao painel
@@ -43,12 +43,12 @@
                     <p class="mt-2 text-2xl font-extrabold">R$ {{ imovel.aluguel_mensal }}</p>
                 </div>
                 <div class="rounded-[1.5rem] bg-white/10 px-5 py-4 backdrop-blur">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">Condominio</p>
-                    <p class="mt-2 text-2xl font-extrabold">{% if imovel.condominio %}R$ {{ imovel.condominio }}{% else %}Nao informado{% endif %}</p>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">Condomínio</p>
+                    <p class="mt-2 text-2xl font-extrabold">{% if imovel.condominio %}R$ {{ imovel.condominio }}{% else %}Não informado{% endif %}</p>
                 </div>
                 <div class="rounded-[1.5rem] bg-white/10 px-5 py-4 backdrop-blur">
                     <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">IPTU</p>
-                    <p class="mt-2 text-2xl font-extrabold">{% if imovel.iptu %}R$ {{ imovel.iptu }}{% else %}Nao informado{% endif %}</p>
+                    <p class="mt-2 text-2xl font-extrabold">{% if imovel.iptu %}R$ {{ imovel.iptu }}{% else %}Não informado{% endif %}</p>
                 </div>
                 <div class="rounded-[1.5rem] bg-white/10 px-5 py-4 backdrop-blur">
                     <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">Bairro</p>
@@ -60,19 +60,19 @@
         <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
             <div class="space-y-6">
                 <section class="rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm">
-                    <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Ficha tecnica</p>
+                    <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Ficha técnica</p>
                     <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                         <div class="rounded-[1.25rem] bg-surface-container-low px-5 py-4">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Area</p>
-                            <p class="mt-2 text-lg font-bold text-primary">{{ imovel.area_m2 }} m2</p>
+                            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Área</p>
+                            <p class="mt-2 text-lg font-bold text-primary">{{ imovel.area_m2 }} m²</p>
                         </div>
                         <div class="rounded-[1.25rem] bg-surface-container-low px-5 py-4">
                             <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Quartos</p>
                             <p class="mt-2 text-lg font-bold text-primary">{{ imovel.quartos }}</p>
                         </div>
                         <div class="rounded-[1.25rem] bg-surface-container-low px-5 py-4">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Suites</p>
-                            <p class="mt-2 text-lg font-bold text-primary">{{ imovel.suites|default:"Nao informado" }}</p>
+                            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Suítes</p>
+                            <p class="mt-2 text-lg font-bold text-primary">{{ imovel.suites|default:"Não informado" }}</p>
                         </div>
                         <div class="rounded-[1.25rem] bg-surface-container-low px-5 py-4">
                             <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Banheiros</p>
@@ -80,7 +80,7 @@
                         </div>
                         <div class="rounded-[1.25rem] bg-surface-container-low px-5 py-4">
                             <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Vagas</p>
-                            <p class="mt-2 text-lg font-bold text-primary">{{ imovel.vagas|default:"Nao informado" }}</p>
+                            <p class="mt-2 text-lg font-bold text-primary">{{ imovel.vagas|default:"Não informado" }}</p>
                         </div>
                         <div class="rounded-[1.25rem] bg-surface-container-low px-5 py-4">
                             <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Criado em</p>
@@ -90,9 +90,26 @@
                 </section>
 
                 <section class="rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm">
-                    <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Localizacao</p>
-                    <h2 class="mt-3 font-headline text-2xl font-bold text-primary">{{ imovel.get_bairro_display }}</h2>
-                    <p class="mt-4 text-sm leading-7 text-on-surface-variant">{{ imovel.endereco_completo }}</p>
+                    <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                        <div>
+                            <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Localização</p>
+                            <h2 class="mt-3 font-headline text-2xl font-bold text-primary">{{ imovel.get_bairro_display }}</h2>
+                            <p class="mt-4 text-sm leading-7 text-on-surface-variant">{{ imovel.endereco_completo }}</p>
+                        </div>
+                        <span class="inline-flex items-center gap-2 rounded-full bg-secondary-container px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-on-secondary-container">
+                            <span class="material-symbols-outlined text-base">location_on</span>
+                            Região destacada
+                        </span>
+                    </div>
+                    <div class="mt-6 min-h-80 overflow-hidden rounded-[1.5rem] border border-outline-variant/40 bg-surface-container-high shadow-sm">
+                        <iframe
+                            class="h-80 w-full border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.google.com/maps?q={{ imovel.endereco_completo|urlencode }}&output=embed"
+                            title="Mapa com a região do imóvel destacada"
+                        ></iframe>
+                    </div>
                 </section>
 
                 <section class="rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm">
@@ -103,9 +120,9 @@
                         Abrir PDF
                     </a>
                     {% elif request.user.is_authenticated and request.user == imovel.proprietario %}
-                    <p class="mt-4 text-sm leading-7 text-on-surface-variant">Nenhum documento enviado ate o momento.</p>
+                    <p class="mt-4 text-sm leading-7 text-on-surface-variant">Nenhum documento enviado até o momento.</p>
                     {% else %}
-                    <p class="mt-4 text-sm leading-7 text-on-surface-variant">Documento restrito ao proprietario.</p>
+                    <p class="mt-4 text-sm leading-7 text-on-surface-variant">Documento restrito ao proprietário.</p>
                     {% endif %}
                 </section>
 
@@ -114,9 +131,9 @@
                     <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Galeria</p>
                     <div class="mt-6 grid gap-4 sm:grid-cols-2">
                         {% for foto in fotos %}
-                        <div class="overflow-hidden rounded-[1.5rem] bg-surface-container-low">
-                            <img src="{{ foto.imagem.url }}" alt="Foto {{ forloop.counter }} de {{ imovel.titulo }}" class="h-48 w-full object-cover">
-                        </div>
+                        <button type="button" class="group block h-full w-full cursor-zoom-in overflow-hidden rounded-[1.5rem] bg-surface-container-low text-left" data-carousel-src="{{ foto.imagem.url }}" data-carousel-alt="Foto {{ forloop.counter }} de {{ imovel.titulo }}">
+                            <img src="{{ foto.imagem.url }}" alt="Foto {{ forloop.counter }} de {{ imovel.titulo }}" class="h-48 w-full object-cover transition duration-300 group-hover:scale-105">
+                        </button>
                         {% endfor %}
                     </div>
                 </section>
@@ -130,7 +147,7 @@
                     <div class="flex items-center justify-between rounded-[1.25rem] bg-surface-container-low px-5 py-4">
                         <p class="text-sm font-semibold text-primary">{{ nome }}</p>
                         <span class="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] {% if ativo %}bg-secondary-container text-on-secondary-container{% else %}bg-surface-container-high text-on-surface-variant{% endif %}">
-                            {% if ativo %}Disponivel{% else %}Nao{% endif %}
+                            {% if ativo %}Disponível{% else %}Não{% endif %}
                         </span>
                     </div>
                     {% endfor %}
@@ -139,4 +156,110 @@
         </div>
     </section>
 </main>
+
+{% if fotos %}
+<dialog id="carrossel-fotos-imovel" class="w-[min(64rem,calc(100%-2rem))] rounded-[2rem] border-0 bg-transparent p-0 backdrop:bg-black/70">
+    <div class="overflow-hidden rounded-[2rem] bg-surface-container-lowest shadow-2xl">
+        <div class="flex items-center justify-between gap-4 border-b border-outline-variant/40 px-5 py-4">
+            <div class="min-w-0">
+                <p id="carrossel-fotos-imovel-legenda" class="truncate text-sm font-bold text-primary">Foto do imóvel</p>
+                <p id="carrossel-fotos-imovel-contador" class="mt-1 text-xs font-semibold text-on-surface-variant">1 de 1</p>
+            </div>
+            <button type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-low text-primary transition hover:bg-primary-fixed" data-carousel-close aria-label="Fechar visualização da foto">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="relative bg-black">
+            <button type="button" class="absolute left-4 top-1/2 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg transition hover:bg-white" data-carousel-prev aria-label="Foto anterior">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <img id="carrossel-fotos-imovel-imagem" src="" alt="" class="max-h-[82vh] w-full object-contain">
+            <button type="button" class="absolute right-4 top-1/2 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg transition hover:bg-white" data-carousel-next aria-label="Próxima foto">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+        </div>
+    </div>
+</dialog>
+
+<script>
+    (function () {
+        const dialog = document.getElementById('carrossel-fotos-imovel');
+        const imagem = document.getElementById('carrossel-fotos-imovel-imagem');
+        const legenda = document.getElementById('carrossel-fotos-imovel-legenda');
+        const contador = document.getElementById('carrossel-fotos-imovel-contador');
+        const botaoAnterior = dialog ? dialog.querySelector('[data-carousel-prev]') : null;
+        const botaoProxima = dialog ? dialog.querySelector('[data-carousel-next]') : null;
+
+        if (!dialog || !imagem || !legenda || !contador || !botaoAnterior || !botaoProxima) {
+            return;
+        }
+
+        const fotos = [];
+        const botoes = Array.from(document.querySelectorAll('[data-carousel-src]'));
+
+        botoes.forEach(function (botao) {
+            const src = botao.getAttribute('data-carousel-src');
+            const alt = botao.getAttribute('data-carousel-alt') || 'Foto do imóvel';
+
+            if (!fotos.some(function (foto) { return foto.src === src; })) {
+                fotos.push({ src: src, alt: alt });
+            }
+        });
+
+        let indiceAtual = 0;
+
+        function mostrarFoto(indice) {
+            if (!fotos.length) {
+                return;
+            }
+
+            indiceAtual = (indice + fotos.length) % fotos.length;
+            const foto = fotos[indiceAtual];
+
+            imagem.src = foto.src;
+            imagem.alt = foto.alt;
+            legenda.textContent = foto.alt;
+            contador.textContent = (indiceAtual + 1) + ' de ' + fotos.length;
+        }
+
+        botoes.forEach(function (botao) {
+            botao.addEventListener('click', function () {
+                const src = botao.getAttribute('data-carousel-src');
+                const indice = fotos.findIndex(function (foto) { return foto.src === src; });
+
+                mostrarFoto(indice >= 0 ? indice : 0);
+                dialog.showModal();
+            });
+        });
+
+        botaoAnterior.addEventListener('click', function () {
+            mostrarFoto(indiceAtual - 1);
+        });
+
+        botaoProxima.addEventListener('click', function () {
+            mostrarFoto(indiceAtual + 1);
+        });
+
+        dialog.querySelector('[data-carousel-close]').addEventListener('click', function () {
+            dialog.close();
+        });
+
+        dialog.addEventListener('click', function (event) {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+
+        dialog.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') {
+                mostrarFoto(indiceAtual - 1);
+            }
+
+            if (event.key === 'ArrowRight') {
+                mostrarFoto(indiceAtual + 1);
+            }
+        });
+    })();
+</script>
+{% endif %}
 {% endblock %}

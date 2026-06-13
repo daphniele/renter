@@ -6,10 +6,10 @@
     <section class="mx-auto max-w-7xl px-8 pb-20 pt-12">
         <div class="mb-12">
             <h1 class="mb-4 font-headline text-5xl font-extrabold leading-tight tracking-tighter text-primary md:text-6xl">
-                Encontre seu proximo lar<br><span class="text-secondary">direto com o proprietario.</span>
+                Encontre seu próximo lar<br><span class="text-secondary">direto com o proprietário.</span>
             </h1>
             <p class="max-w-2xl font-body text-lg text-on-surface-variant">
-                A plataforma que conecta pessoas e imoveis de forma facil, rapida e completa.
+                A plataforma que conecta pessoas e imóveis de forma fácil, rápida e completa.
             </p>
         </div>
 
@@ -18,7 +18,7 @@
                 <div class="flex items-center gap-3 rounded-[1.5rem] border border-outline-variant/20 px-4 py-4">
                     <span class="material-symbols-outlined text-primary">location_on</span>
                     <div class="min-w-0 flex-1">
-                        <label for="{{ form_busca.bairro.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Localizacao</label>
+                        <label for="{{ form_busca.bairro.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Localização</label>
                         {{ form_busca.bairro }}
                     </div>
                 </div>
@@ -26,7 +26,7 @@
                 <div class="flex items-center gap-3 rounded-[1.5rem] border border-outline-variant/20 px-4 py-4">
                     <span class="material-symbols-outlined text-primary">home</span>
                     <div class="min-w-0 flex-1">
-                        <label for="{{ form_busca.tipo_imovel.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tipo de imovel</label>
+                        <label for="{{ form_busca.tipo_imovel.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Tipo de imóvel</label>
                         {{ form_busca.tipo_imovel }}
                     </div>
                 </div>
@@ -34,7 +34,7 @@
                 <div class="flex items-center gap-3 rounded-[1.5rem] border border-outline-variant/20 px-4 py-4">
                     <span class="material-symbols-outlined text-primary">payments</span>
                     <div class="min-w-0 flex-1">
-                        <label for="{{ form_busca.preco_max.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Preco maximo</label>
+                        <label for="{{ form_busca.preco_max.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Preço máximo</label>
                         {{ form_busca.preco_max }}
                     </div>
                 </div>
@@ -42,7 +42,7 @@
                 <div class="flex items-center gap-3 rounded-[1.5rem] border border-outline-variant/20 px-4 py-4">
                     <span class="material-symbols-outlined text-primary">bed</span>
                     <div class="min-w-0 flex-1">
-                        <label for="{{ form_busca.quartos_min.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Quartos minimos</label>
+                        <label for="{{ form_busca.quartos_min.id_for_label }}" class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Quartos mínimos</label>
                         {{ form_busca.quartos_min }}
                     </div>
                 </div>
@@ -62,14 +62,14 @@
         <div class="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
                 <h2 class="font-headline text-3xl font-extrabold tracking-tight text-primary">
-                    {% if filtros_aplicados %}Resultados da busca{% else %}Imoveis cadastrados{% endif %}
+                    {% if filtros_aplicados %}Resultados da busca{% else %}Imóveis cadastrados{% endif %}
                 </h2>
                 <p class="font-body text-on-surface-variant">
-                    {{ total_resultados }} resultado{{ total_resultados|pluralize }} encontrado{{ total_resultados|pluralize }}{% if filtros_aplicados %} com {{ filtros_aplicados }} filtro{{ filtros_aplicados|pluralize }} aplicado{{ filtros_aplicados|pluralize }}{% else %} para voce explorar agora{% endif %}.
+                    {{ total_resultados }} resultado{{ total_resultados|pluralize }} encontrado{{ total_resultados|pluralize }}{% if filtros_aplicados %} com {{ filtros_aplicados }} filtro{{ filtros_aplicados|pluralize }} aplicado{{ filtros_aplicados|pluralize }}{% else %} para você explorar agora{% endif %}.
                 </p>
             </div>
             <a class="flex items-center gap-2 font-bold text-primary hover:underline underline-offset-4" href="{% url 'informacoescadastro' %}">
-                Anunciar um imovel <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                Anunciar um imóvel <span class="material-symbols-outlined text-sm">arrow_forward</span>
             </a>
         </div>
 
@@ -111,7 +111,7 @@
                             </a>
                         </h3>
                         <span class="font-headline text-xl font-extrabold text-primary">
-                            R$ {{ imovel.aluguel_mensal }}<span class="text-xs font-normal text-on-surface-variant">/mes</span>
+                            R$ {{ imovel.aluguel_mensal }}<span class="text-xs font-normal text-on-surface-variant">/mês</span>
                         </span>
                     </div>
 
@@ -135,7 +135,7 @@
                         </div>
                         <div class="flex items-center gap-2 text-sm text-on-surface-variant">
                             <span class="material-symbols-outlined text-lg">straighten</span>
-                            {{ imovel.area_m2 }} m2
+                            {{ imovel.area_m2 }} m²
                         </div>
                     </div>
 
@@ -149,9 +149,9 @@
         {% else %}
         <div class="rounded-[2rem] border border-dashed border-outline-variant/50 bg-surface-container-lowest px-8 py-14 text-center">
             <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Nenhum resultado</p>
-            <h3 class="mt-3 font-headline text-2xl font-bold text-primary">Nenhum imovel encontrado com esses filtros</h3>
+            <h3 class="mt-3 font-headline text-2xl font-bold text-primary">Nenhum imóvel encontrado com esses filtros</h3>
             <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-on-surface-variant">
-                Tente ajustar bairro, tipo, faixa de preco ou quantidade minima de quartos para ampliar sua busca.
+                Tente ajustar bairro, tipo, faixa de preço ou quantidade mínima de quartos para ampliar sua busca.
             </p>
             <a href="{% url 'index' %}" class="mt-6 inline-flex rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container">
                 Limpar filtros
@@ -163,29 +163,29 @@
     <section class="mx-auto my-20 max-w-7xl rounded-[3rem] bg-primary-container px-8 py-24">
         <div class="mb-16 text-center">
             <h2 class="mb-4 font-headline text-4xl font-extrabold tracking-tighter text-white">Como a Renter funciona</h2>
-            <p class="font-body text-lg text-on-primary-container">A revolucao no mercado imobiliario P2P, em tres passos simples:</p>
+            <p class="font-body text-lg text-on-primary-container">A revolução no mercado imobiliário P2P, em três passos simples:</p>
         </div>
         <div class="grid grid-cols-1 gap-12 md:grid-cols-3">
             <div class="group text-center">
                 <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 transition-colors duration-300 group-hover:bg-white/20">
                     <span class="material-symbols-outlined text-white" style="font-size: 32px;">campaign</span>
                 </div>
-                <h4 class="mb-3 font-headline text-xl font-bold text-white">Proprietarios anunciam imoveis</h4>
-                <p class="text-sm leading-relaxed text-on-primary-container">Se voce e proprietario de um imovel e deseja aluga-lo sem a intermediacao de uma imobiliaria, pode anuncia-lo aqui.</p>
+                <h4 class="mb-3 font-headline text-xl font-bold text-white">Proprietários anunciam imóveis</h4>
+                <p class="text-sm leading-relaxed text-on-primary-container">Se você é proprietário de um imóvel e deseja alugá-lo sem a intermediação de uma imobiliária, pode anunciá-lo aqui.</p>
             </div>
             <div class="group text-center">
                 <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 transition-colors duration-300 group-hover:bg-white/20">
                     <span class="material-symbols-outlined text-white" style="font-size: 32px;">forum</span>
                 </div>
-                <h4 class="mb-3 font-headline text-xl font-bold text-white">Alugue direto com o proprietario</h4>
-                <p class="text-sm leading-relaxed text-on-primary-container">Converse diretamente com o proprietario para alugar o imovel desejado.</p>
+                <h4 class="mb-3 font-headline text-xl font-bold text-white">Alugue direto com o proprietário</h4>
+                <p class="text-sm leading-relaxed text-on-primary-container">Converse diretamente com o proprietário para alugar o imóvel desejado.</p>
             </div>
             <div class="group text-center">
                 <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 transition-colors duration-300 group-hover:bg-white/20">
                     <span class="material-symbols-outlined text-white" style="font-size: 32px;">contract_edit</span>
                 </div>
                 <h4 class="mb-3 font-headline text-xl font-bold text-white">Contrato Digital</h4>
-                <p class="text-sm leading-relaxed text-on-primary-container">O aluguel fica mais seguro se houver um contrato. Finalize a locacao com nossa assessoria juridica.</p>
+                <p class="text-sm leading-relaxed text-on-primary-container">O aluguel fica mais seguro se houver um contrato. Finalize a locação com nossa assessoria jurídica.</p>
             </div>
         </div>
     </section>

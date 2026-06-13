@@ -16,11 +16,19 @@ class ContratoPorConversaTests(TestCase):
             password='SenhaForte123!',
             nome_completo='Paula Proprietaria',
             tipo_conta=self.UserModel.TipoConta.PROPRIETARIO,
+            cpf='111.111.111-11',
+            data_nascimento='1985-01-10',
+            telefone='(91) 99999-1111',
+            endereco_atual='Rua do Proprietario, 100',
         )
         self.locatario = self.UserModel.objects.create_user(
             email='locatario@example.com',
             password='SenhaForte123!',
             nome_completo='Lucas Locatario',
+            cpf='222.222.222-22',
+            data_nascimento='1992-05-20',
+            telefone='(91) 99999-2222',
+            endereco_atual='Rua do Locatario, 200',
         )
         self.imovel = Imovel.objects.create(
             proprietario=self.proprietario,
@@ -101,7 +109,7 @@ class ContratoPorConversaTests(TestCase):
         response = self.client.get(reverse('contratos:editar', args=[contrato.id]))
 
         self.assertContains(response, contrato.numero_contrato)
-        self.assertContains(response, 'Salvar alteracoes')
+        self.assertContains(response, 'Salvar alterações')
         self.assertContains(response, 'https://www.google.com/maps?q=')
         self.assertContains(response, 'output=embed')
 
@@ -122,7 +130,7 @@ class ContratoPorConversaTests(TestCase):
 
         self.client.force_login(self.locatario)
         response = self.client.get(reverse('chat:conversa', args=[self.conversa.id]))
-        self.assertContains(response, 'Ver contrato')
+        self.assertContains(response, 'Revisar e aprovar')
 
     def test_locatario_solicita_alteracoes_e_contrato_fica_em_alteracoes_solicitadas(self):
         contrato = self._criar_rascunho()
@@ -216,6 +224,10 @@ class ContratoPorConversaTests(TestCase):
             email='outro-locatario@example.com',
             password='SenhaForte123!',
             nome_completo='Carla Interessada',
+            cpf='333.333.333-33',
+            data_nascimento='1994-03-15',
+            telefone='(91) 99999-3333',
+            endereco_atual='Rua de Carla, 300',
         )
         outra_conversa = Conversa.objects.create(
             imovel=self.imovel,

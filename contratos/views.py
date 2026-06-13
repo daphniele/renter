@@ -128,6 +128,30 @@ def _contrato_editavel_pelo_proprietario(contrato):
     }
 
 
+def _campos_pendentes_cadastro(usuario):
+    campos = {
+        'nome completo': usuario.nome_completo,
+        'e-mail': usuario.email,
+        'CPF': usuario.cpf,
+        'data de nascimento': usuario.data_nascimento,
+        'telefone': usuario.telefone,
+        'endereço atual': usuario.endereco_atual,
+    }
+    return [nome for nome, valor in campos.items() if not valor]
+
+
+def _bloquear_contrato_por_cadastro_incompleto(request, usuario):
+    campos_pendentes = _campos_pendentes_cadastro(usuario)
+    if not campos_pendentes:
+        return False
+
+    messages.error(
+        request,
+        f'Complete seu cadastro antes de fechar o contrato. Campos pendentes: {", ".join(campos_pendentes)}.',
+    )
+    return True
+
+
 @login_required
 def iniciar_por_conversa(request, conversa_id):
     conversa = get_object_or_404(
@@ -249,6 +273,9 @@ def aprovar(request, contrato_id):
         messages.error(request, 'Este contrato nao esta aguardando aprovacao.')
         return redirect('contratos:revisar', contrato_id=contrato.id)
 
+    if _bloquear_contrato_por_cadastro_incompleto(request, request.user):
+        return redirect('usuarios:minha_conta')
+
     contrato.status = ContratoLocacao.StatusContrato.APROVADO_LOCATARIO
     contrato.save(update_fields=['status', 'atualizado_em'])
 
@@ -271,6 +298,9 @@ def aprovar_proprietario(request, contrato_id):
     if contrato.status != ContratoLocacao.StatusContrato.APROVADO_LOCATARIO:
         messages.error(request, 'Este contrato ainda nao esta pronto para aprovacao final.')
         return redirect('contratos:editar', contrato_id=contrato.id)
+
+    if _bloquear_contrato_por_cadastro_incompleto(request, request.user):
+        return redirect('usuarios:minha_conta')
 
     contrato.status = ContratoLocacao.StatusContrato.ATIVO
     contrato.assinado_em = timezone.now()

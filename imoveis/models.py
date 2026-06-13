@@ -6,8 +6,9 @@ from cloudinary.models import CloudinaryField
 
 class Imovel(models.Model):
     class StatusImovel(models.TextChoices):
-        DISPONIVEL = 'DISPONIVEL', 'Disponivel'
+        DISPONIVEL = 'DISPONIVEL', 'Disponível'
         LOCADO = 'LOCADO', 'Locado'
+        INDISPONIVEL = 'INDISPONIVEL', 'Indisponível'
 
     class TipoImovel(models.TextChoices):
         APARTAMENTO = 'APARTAMENTO', 'Apartamento'

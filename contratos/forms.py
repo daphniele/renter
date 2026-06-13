@@ -64,6 +64,6 @@ class ContratoLocacaoForm(forms.ModelForm):
             'data_fim': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
             'observacoes': forms.Textarea(attrs={
                 'rows': 5,
-                'placeholder': 'Descreva o estado das paredes, pisos, instalacoes eletricas e hidraulicas...',
+                'placeholder': 'Descreva o estado das paredes, pisos, instalações elétricas e hidráulicas...',
             }),
         }

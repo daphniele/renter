@@ -8,7 +8,7 @@ class UsuarioManager(BaseUserManager):
 
     def _create_user(self, email, password, **extra_fields):
         if not email:
-            raise ValueError('O email e obrigatorio.')
+            raise ValueError('O e-mail é obrigatório.')
 
         email = self.normalize_email(email)
         user = self.model(email=email, **extra_fields)
@@ -36,8 +36,8 @@ class UsuarioManager(BaseUserManager):
 
 class Usuario(AbstractUser):
     class TipoConta(models.TextChoices):
-        LOCATARIO = 'LOCATARIO', 'Locatario'
-        PROPRIETARIO = 'PROPRIETARIO', 'Proprietario'
+        LOCATARIO = 'LOCATARIO', 'Locatário'
+        PROPRIETARIO = 'PROPRIETARIO', 'Proprietário'
 
     username = None
     first_name = None
@@ -45,6 +45,10 @@ class Usuario(AbstractUser):
 
     email = models.EmailField('email', unique=True)
     nome_completo = models.CharField('nome completo', max_length=255)
+    cpf = models.CharField('CPF', max_length=14, blank=True)
+    data_nascimento = models.DateField('data de nascimento', blank=True, null=True)
+    telefone = models.CharField('telefone', max_length=20, blank=True)
+    endereco_atual = models.CharField('endereço atual', max_length=255, blank=True)
     tipo_conta = models.CharField(
         'tipo de conta',
         max_length=20,
@@ -69,3 +73,14 @@ class Usuario(AbstractUser):
     @property
     def eh_proprietario(self):
         return self.tipo_conta == self.TipoConta.PROPRIETARIO
+
+    @property
+    def cadastro_contrato_completo(self):
+        return all([
+            self.nome_completo,
+            self.email,
+            self.cpf,
+            self.data_nascimento,
+            self.telefone,
+            self.endereco_atual,
+        ])

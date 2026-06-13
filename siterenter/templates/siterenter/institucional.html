@@ -1,0 +1,106 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Informações da plataforma | Renter{% endblock %}
+
+{% block conteudo %}
+<main class="px-6 pb-24 pt-32">
+    <section class="mx-auto max-w-5xl">
+        <div class="rounded-[2rem] bg-gradient-to-br from-primary to-primary-container px-8 py-12 text-white shadow-2xl md:px-12">
+            <p class="text-sm font-bold uppercase tracking-[0.24em] text-primary-fixed"></p>
+            <h1 class="mt-4 max-w-3xl font-headline text-4xl font-extrabold tracking-tight md:text-5xl">Informações da plataforma</h1>
+            <p class="mt-5 max-w-3xl text-base leading-7 text-primary-fixed">
+                Reunimos em um só lugar as orientações essenciais sobre funcionamento, segurança, suporte, termos de uso e privacidade.
+            </p>
+        </div>
+
+        <nav class="mt-8 flex flex-wrap gap-3 rounded-[1.5rem] border border-outline-variant/40 bg-surface-container-lowest p-4 shadow-sm">
+            <a class="rounded-full bg-surface-container-low px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-primary transition hover:bg-primary-fixed" href="#como-funciona">Como funciona</a>
+            <a class="rounded-full bg-surface-container-low px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-primary transition hover:bg-primary-fixed" href="#seguranca">Segurança</a>
+            <a class="rounded-full bg-surface-container-low px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-primary transition hover:bg-primary-fixed" href="#ajuda">Central de ajuda</a>
+            <a class="rounded-full bg-surface-container-low px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-primary transition hover:bg-primary-fixed" href="#termos">Termos de uso</a>
+            <a class="rounded-full bg-surface-container-low px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-primary transition hover:bg-primary-fixed" href="#privacidade">Privacidade</a>
+        </nav>
+
+        <div class="mt-10 space-y-8">
+            <section id="como-funciona" class="scroll-mt-28 rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm md:p-10">
+                <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Como funciona</p>
+                <h2 class="mt-3 font-headline text-3xl font-extrabold text-primary">Aluguel direto, com mais clareza</h2>
+                <div class="mt-6 grid gap-5 md:grid-cols-3">
+                    <article class="rounded-[1.25rem] bg-surface-container-low p-5">
+                        <span class="material-symbols-outlined text-3xl text-primary">search</span>
+                        <h3 class="mt-4 font-headline text-lg font-bold text-primary">Busque imóveis</h3>
+                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">Use filtros por bairro, tipo, preço e quartos para encontrar opções compatíveis com sua rotina.</p>
+                    </article>
+                    <article class="rounded-[1.25rem] bg-surface-container-low p-5">
+                        <span class="material-symbols-outlined text-3xl text-primary">forum</span>
+                        <h3 class="mt-4 font-headline text-lg font-bold text-primary">Converse direto</h3>
+                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">O chat aproxima locatário e proprietário para tirar dúvidas, alinhar visitas e combinar próximos passos.</p>
+                    </article>
+                    <article class="rounded-[1.25rem] bg-surface-container-low p-5">
+                        <span class="material-symbols-outlined text-3xl text-primary">contract_edit</span>
+                        <h3 class="mt-4 font-headline text-lg font-bold text-primary">Formalize o acordo</h3>
+                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">Quando houver interesse, o proprietário pode iniciar o contrato e acompanhar revisões pela plataforma.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="seguranca" class="scroll-mt-28 rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm md:p-10">
+                <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Segurança</p>
+                <h2 class="mt-3 font-headline text-3xl font-extrabold text-primary">Proteção para dados e documentos</h2>
+                <p class="mt-5 text-sm leading-7 text-on-surface-variant">
+                    A Renter separa informações públicas de documentos privados. Visitantes visualizam dados do anúncio, enquanto documentos de propriedade ficam restritos ao proprietário e aos fluxos internos necessários.
+                </p>
+                <div class="mt-6 grid gap-4 md:grid-cols-2">
+                    <p class="rounded-[1.25rem] bg-surface-container-low px-5 py-4 text-sm leading-6 text-on-surface-variant">Use senhas fortes e mantenha o acesso à sua conta protegido.</p>
+                    <p class="rounded-[1.25rem] bg-surface-container-low px-5 py-4 text-sm leading-6 text-on-surface-variant">Entre em contato com a plataforma quando perceber inconsistências entre o anúncio e as conversas com o proprietário.</p>
+                    <p class="rounded-[1.25rem] bg-surface-container-low px-5 py-4 text-sm leading-6 text-on-surface-variant">Confira dados do imóvel, valores e prazos antes de aprovar qualquer contrato.</p>
+                    <p class="rounded-[1.25rem] bg-surface-container-low px-5 py-4 text-sm leading-6 text-on-surface-variant">Denuncie mensagens suspeitas ou solicitações incompatíveis com o processo de aluguel.</p>
+                </div>
+            </section>
+
+            <section id="ajuda" class="scroll-mt-28 rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm md:p-10">
+                <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Central de ajuda</p>
+                <h2 class="mt-3 font-headline text-3xl font-extrabold text-primary">Dúvidas frequentes</h2>
+                <div class="mt-6 divide-y divide-outline-variant/40">
+                    <article class="py-5 first:pt-0">
+                        <h3 class="font-headline text-lg font-bold text-primary">Como anuncio meu imóvel?</h3>
+                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">Use o link “Anunciar imóvel” no cabeçalho ou no rodapé para abrir a página específica de cadastro de imóveis.</p>
+                    </article>
+                    <article class="py-5">
+                        <h3 class="font-headline text-lg font-bold text-primary">Quem pode conversar pelo chat?</h3>
+                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">O chat é aberto quando um locatário registra interesse em um imóvel publicado.</p>
+                    </article>
+                    <article class="py-5">
+                        <h3 class="font-headline text-lg font-bold text-primary">Posso alterar meus anúncios?</h3>
+                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">Sim. Proprietários podem acessar a conta, revisar imóveis cadastrados e editar informações do anúncio.</p>
+                    </article>
+                    <article class="py-5 last:pb-0">
+                        <h3 class="font-headline text-lg font-bold text-primary">Como acompanho contratos?</h3>
+                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">Os contratos ficam vinculados à conversa do imóvel e podem ser revisados de acordo com o status exibido na plataforma.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="termos" class="scroll-mt-28 rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm md:p-10">
+                <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Termos de uso</p>
+                <h2 class="mt-3 font-headline text-3xl font-extrabold text-primary">Uso responsável da plataforma</h2>
+                <div class="mt-5 space-y-4 text-sm leading-7 text-on-surface-variant">
+                    <p>Ao usar a Renter, o usuário se compromete a fornecer informações verdadeiras, manter seus dados atualizados e respeitar as etapas do processo de locação.</p>
+                    <p>Proprietários são responsáveis pela veracidade dos anúncios, fotos, valores e documentos enviados. Locatários devem usar o chat com boa-fé e registrar interesse apenas quando houver intenção real de avançar.</p>
+                    <p>A plataforma pode limitar acessos, remover conteúdos ou bloquear fluxos que apresentem indícios de fraude, abuso, violação de direitos ou uso incompatível com a finalidade do serviço.</p>
+                </div>
+            </section>
+
+            <section id="privacidade" class="scroll-mt-28 rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm md:p-10">
+                <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Privacidade</p>
+                <h2 class="mt-3 font-headline text-3xl font-extrabold text-primary">Dados tratados com finalidade clara</h2>
+                <div class="mt-5 space-y-4 text-sm leading-7 text-on-surface-variant">
+                    <p>Coletamos dados necessários para criar contas, publicar imóveis, registrar interesses, viabilizar conversas e apoiar a criação de contratos.</p>
+                    <p>Informações públicas de anúncios podem aparecer nas páginas de imóveis. Dados pessoais, documentos e registros internos são usados apenas para autenticação, validação, comunicação e execução dos fluxos da plataforma.</p>
+                    <p>O usuário pode solicitar atualização ou correção de dados quando identificar informações incorretas em sua conta ou em seus anúncios.</p>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+{% endblock %}

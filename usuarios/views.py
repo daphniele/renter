@@ -4,9 +4,10 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 
+from contratos.models import ContratoLocacao
 from imoveis.models import Imovel
 
-from .forms import CadastroForm, LoginForm
+from .forms import CadastroForm, DadosPessoaisForm, LoginForm
 
 
 def _get_safe_redirect(request, fallback_url):
@@ -60,11 +61,29 @@ def sair(request):
 
 @login_required
 def minha_conta(request):
+    if request.method == 'POST' and request.POST.get('acao') == 'atualizar_dados':
+        dados_pessoais_form = DadosPessoaisForm(request.POST, instance=request.user)
+        if dados_pessoais_form.is_valid():
+            dados_pessoais_form.save()
+            messages.success(request, 'Dados pessoais atualizados com sucesso.')
+            return redirect('usuarios:minha_conta')
+    else:
+        dados_pessoais_form = DadosPessoaisForm(instance=request.user)
+
     imoveis = (
         Imovel.objects.filter(proprietario=request.user).prefetch_related('fotos')
         if request.user.eh_proprietario else Imovel.objects.none()
     )
+    contratos_ativos = (
+        ContratoLocacao.objects
+        .select_related('imovel', 'proprietario')
+        .filter(locatario=request.user, status=ContratoLocacao.StatusContrato.ATIVO)
+        .order_by('-assinado_em', '-atualizado_em')
+        if not request.user.eh_proprietario else ContratoLocacao.objects.none()
+    )
     context = {
+        'dados_pessoais_form': dados_pessoais_form,
         'imoveis': imoveis,
+        'contratos_ativos': contratos_ativos,
     }
     return render(request, 'usuarios/minha_conta.html', context)

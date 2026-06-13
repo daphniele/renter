@@ -26,7 +26,7 @@
                     <div class="flex {% if mensagem.remetente == request.user %}justify-end{% else %}justify-start{% endif %}">
                         <div class="max-w-[min(34rem,85%)] rounded-[1.35rem] px-5 py-4 shadow-sm {% if mensagem.remetente == request.user %}bg-primary text-white{% else %}bg-white text-on-surface{% endif %}">
                             <p class="text-sm font-bold {% if mensagem.remetente == request.user %}text-primary-fixed{% else %}text-secondary{% endif %}">
-                                {% if mensagem.remetente == request.user %}Voce{% else %}{{ mensagem.remetente.nome_completo|default:mensagem.remetente.email }}{% endif %}
+                                {% if mensagem.remetente == request.user %}Você{% else %}{{ mensagem.remetente.nome_completo|default:mensagem.remetente.email }}{% endif %}
                             </p>
                             <p class="mt-2 whitespace-pre-line text-sm leading-6">{{ mensagem.texto }}</p>
                             <p class="mt-3 text-right text-[11px] font-bold uppercase tracking-[0.14em] {% if mensagem.remetente == request.user %}text-primary-fixed{% else %}text-outline{% endif %}">{{ mensagem.criada_em|date:"d/m/Y H:i" }}</p>
@@ -37,7 +37,7 @@
                     <div class="mx-auto max-w-md py-16 text-center">
                         <span class="material-symbols-outlined text-5xl text-secondary">chat_bubble</span>
                         <h2 class="mt-4 font-headline text-2xl font-extrabold text-primary">Comece a conversa</h2>
-                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">Tire duvidas sobre o imovel, combine uma visita ou alinhe os proximos passos.</p>
+                        <p class="mt-2 text-sm leading-6 text-on-surface-variant">Tire dúvidas sobre o imóvel, combine uma visita ou alinhe os próximos passos.</p>
                     </div>
                 {% endif %}
             </div>
@@ -59,23 +59,33 @@
             {% if conversa.imovel.foto_capa_url %}
             <img src="{{ conversa.imovel.foto_capa_url }}" alt="{{ conversa.imovel.titulo }}" class="h-44 w-full rounded-[1.5rem] object-cover">
             {% endif %}
-            <p class="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Imovel</p>
+            <p class="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Imóvel</p>
             <h2 class="mt-2 font-headline text-2xl font-extrabold text-primary">{{ conversa.imovel.titulo }}</h2>
             <p class="mt-3 text-sm leading-6 text-on-surface-variant">{{ conversa.imovel.endereco_completo }}</p>
             <p class="mt-5 text-2xl font-extrabold text-primary">R$ {{ conversa.imovel.aluguel_mensal }}</p>
             <a href="{% url 'imovelpublico' conversa.imovel.id %}" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-on-secondary transition hover:bg-on-secondary-container">
                 <span class="material-symbols-outlined text-lg">home</span>
-                Ver anuncio
+                Ver anúncio
             </a>
             {% if request.user == conversa.proprietario %}
-            <a href="{% url 'contratos:iniciar_por_conversa' conversa.id %}" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-on-primary transition hover:bg-primary-container">
-                <span class="material-symbols-outlined text-lg">contract_edit</span>
-                {% if contrato_da_conversa %}{% if contrato_editavel %}Editar contrato{% else %}Ver contrato{% endif %}{% else %}Criar contrato{% endif %}
+            {% if contrato_pendente_aprovacao_locador %}
+            <p class="mt-5 rounded-[1.25rem] bg-primary-fixed px-4 py-3 text-sm font-semibold leading-6 text-on-primary-fixed-variant">
+                Contrato aprovado pelo locatário. Revise a versão final e confirme o aceite para concluir a locação.
+            </p>
+            {% endif %}
+            <a href="{% if contrato_da_conversa %}{% url 'contratos:editar' contrato_da_conversa.id %}{% else %}{% url 'contratos:iniciar_por_conversa' conversa.id %}{% endif %}" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-on-primary transition hover:bg-primary-container">
+                <span class="material-symbols-outlined text-lg">{% if contrato_pendente_aprovacao_locador %}verified{% elif contrato_editavel %}contract_edit{% else %}description{% endif %}</span>
+                {% if contrato_da_conversa %}{% if contrato_pendente_aprovacao_locador %}Revisar e aprovar{% elif contrato_editavel %}Editar contrato{% else %}Ver contrato{% endif %}{% else %}Criar contrato{% endif %}
             </a>
             {% elif contrato_visivel %}
+            {% if contrato_pendente_revisao %}
+            <p class="mt-5 rounded-[1.25rem] bg-primary-fixed px-4 py-3 text-sm font-semibold leading-6 text-on-primary-fixed-variant">
+                Contrato disponível para revisão. Confira os dados e aprove ou solicite alterações.
+            </p>
+            {% endif %}
             <a href="{% url 'contratos:revisar' contrato_visivel.id %}" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-on-primary transition hover:bg-primary-container">
-                <span class="material-symbols-outlined text-lg">description</span>
-                Ver contrato
+                <span class="material-symbols-outlined text-lg">{% if contrato_pendente_revisao %}rate_review{% else %}description{% endif %}</span>
+                {% if contrato_pendente_revisao %}Revisar e aprovar{% else %}Ver contrato{% endif %}
             </a>
             {% endif %}
         </aside>

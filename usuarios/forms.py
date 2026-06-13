@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth import authenticate, password_validation
 from django.core.exceptions import ValidationError
+from django.utils import timezone
 
 from .models import Usuario
 
@@ -22,13 +23,13 @@ class CadastroForm(forms.ModelForm):
         widget=forms.PasswordInput(attrs={'class': INPUT_CLASS, 'placeholder': 'Crie uma senha segura'}),
     )
     password2 = forms.CharField(
-        label='Confirmacao da senha',
+        label='Confirmação da senha',
         strip=False,
         widget=forms.PasswordInput(attrs={'class': INPUT_CLASS, 'placeholder': 'Repita a senha'}),
     )
     aceite_termos = forms.BooleanField(
-        label='Li e concordo com os termos de uso e a politica de privacidade.',
-        error_messages={'required': 'Voce precisa aceitar os termos para continuar.'},
+        label='Li e concordo com os termos de uso e a política de privacidade.',
+        error_messages={'required': 'Você precisa aceitar os termos para continuar.'},
         widget=forms.CheckboxInput(attrs={'class': CHECKBOX_CLASS}),
     )
 
@@ -37,19 +38,19 @@ class CadastroForm(forms.ModelForm):
         fields = ['nome_completo', 'email', 'tipo_conta']
         widgets = {
             'nome_completo': forms.TextInput(attrs={'class': INPUT_CLASS, 'placeholder': 'Seu nome completo'}),
-            'email': forms.EmailInput(attrs={'class': INPUT_CLASS, 'placeholder': 'voce@exemplo.com'}),
+            'email': forms.EmailInput(attrs={'class': INPUT_CLASS, 'placeholder': 'seu.email@exemplo.com'}),
             'tipo_conta': forms.Select(attrs={'class': SELECT_CLASS}),
         }
         labels = {
             'nome_completo': 'Nome completo',
-            'email': 'Email',
+            'email': 'E-mail',
             'tipo_conta': 'Quero entrar como',
         }
 
     def clean_email(self):
         email = self.cleaned_data['email'].strip().lower()
         if Usuario.objects.filter(email__iexact=email).exists():
-            raise ValidationError('Ja existe uma conta cadastrada com este email.')
+            raise ValidationError('Já existe uma conta cadastrada com este e-mail.')
         return email
 
     def clean(self):
@@ -58,7 +59,7 @@ class CadastroForm(forms.ModelForm):
         password2 = cleaned_data.get('password2')
 
         if password1 and password2 and password1 != password2:
-            self.add_error('password2', 'As senhas informadas nao coincidem.')
+            self.add_error('password2', 'As senhas informadas não coincidem.')
 
         if password1:
             try:
@@ -79,8 +80,8 @@ class CadastroForm(forms.ModelForm):
 
 class LoginForm(forms.Form):
     email = forms.EmailField(
-        label='Email',
-        widget=forms.EmailInput(attrs={'class': INPUT_CLASS, 'placeholder': 'voce@exemplo.com', 'autofocus': True}),
+        label='E-mail',
+        widget=forms.EmailInput(attrs={'class': INPUT_CLASS, 'placeholder': 'seu.email@exemplo.com', 'autofocus': True}),
     )
     password = forms.CharField(
         label='Senha',
@@ -89,8 +90,8 @@ class LoginForm(forms.Form):
     )
 
     error_messages = {
-        'invalid_login': 'Email ou senha invalidos.',
-        'inactive': 'Esta conta esta inativa no momento.',
+        'invalid_login': 'E-mail ou senha inválidos.',
+        'inactive': 'Esta conta está inativa no momento.',
     }
 
     def __init__(self, *args, **kwargs):
@@ -114,3 +115,61 @@ class LoginForm(forms.Form):
 
     def get_user(self):
         return self.user_cache
+
+
+class DadosPessoaisForm(forms.ModelForm):
+    class Meta:
+        model = Usuario
+        fields = ['nome_completo', 'email', 'cpf', 'data_nascimento', 'telefone', 'endereco_atual']
+        widgets = {
+            'nome_completo': forms.TextInput(attrs={'class': INPUT_CLASS, 'placeholder': 'Seu nome completo'}),
+            'email': forms.EmailInput(attrs={'class': INPUT_CLASS, 'placeholder': 'seu.email@exemplo.com'}),
+            'cpf': forms.TextInput(attrs={'class': INPUT_CLASS, 'placeholder': '000.000.000-00'}),
+            'data_nascimento': forms.DateInput(attrs={'class': INPUT_CLASS, 'type': 'date'}, format='%Y-%m-%d'),
+            'telefone': forms.TextInput(attrs={'class': INPUT_CLASS, 'placeholder': '(00) 00000-0000'}),
+            'endereco_atual': forms.TextInput(attrs={'class': INPUT_CLASS, 'placeholder': 'Rua, número, bairro, cidade'}),
+        }
+        labels = {
+            'nome_completo': 'Nome completo',
+            'email': 'E-mail',
+            'cpf': 'CPF',
+            'data_nascimento': 'Data de nascimento',
+            'telefone': 'Telefone',
+            'endereco_atual': 'Endereço atual',
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['data_nascimento'].input_formats = ['%Y-%m-%d']
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].strip().lower()
+        email_em_uso = (
+            Usuario.objects
+            .filter(email__iexact=email)
+            .exclude(pk=self.instance.pk)
+            .exists()
+        )
+        if email_em_uso:
+            raise ValidationError('Já existe outra conta cadastrada com este e-mail.')
+        return email
+
+    def clean_cpf(self):
+        cpf = self.cleaned_data.get('cpf', '').strip()
+        digitos = ''.join(caractere for caractere in cpf if caractere.isdigit())
+        if cpf and len(digitos) != 11:
+            raise ValidationError('Informe um CPF com 11 dígitos.')
+        return cpf
+
+    def clean_data_nascimento(self):
+        data_nascimento = self.cleaned_data.get('data_nascimento')
+        if data_nascimento and data_nascimento > timezone.localdate():
+            raise ValidationError('A data de nascimento não pode ser futura.')
+        return data_nascimento
+
+    def clean_telefone(self):
+        telefone = self.cleaned_data.get('telefone', '').strip()
+        digitos = ''.join(caractere for caractere in telefone if caractere.isdigit())
+        if telefone and len(digitos) < 10:
+            raise ValidationError('Informe um telefone com DDD.')
+        return telefone

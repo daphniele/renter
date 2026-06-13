@@ -54,6 +54,7 @@ _load_env_file(BASE_DIR / '.env')
 SECRET_KEY = _required_env('SECRET_KEY')
 
 DEBUG = _env_bool('DEBUG', True)
+RENDER_CUSTOM_404_IN_DEBUG = _env_bool('RENDER_CUSTOM_404_IN_DEBUG', True)
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -83,6 +84,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
+    'renterapp.middleware.Custom404InDebugMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',

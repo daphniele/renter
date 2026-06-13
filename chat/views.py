@@ -76,6 +76,16 @@ def conversa(request, conversa_id):
             ContratoLocacao.StatusContrato.ALTERACOES_SOLICITADAS,
         }
     )
+    contrato_pendente_revisao = (
+        contrato_visivel
+        and request.user == conversa_obj.locatario
+        and contrato_visivel.status == ContratoLocacao.StatusContrato.PENDENTE_ASSINATURA
+    )
+    contrato_pendente_aprovacao_locador = (
+        contrato_da_conversa
+        and request.user == conversa_obj.proprietario
+        and contrato_da_conversa.status == ContratoLocacao.StatusContrato.APROVADO_LOCATARIO
+    )
 
     context = {
         'conversa': conversa_obj,
@@ -84,5 +94,7 @@ def conversa(request, conversa_id):
         'contrato_da_conversa': contrato_da_conversa,
         'contrato_visivel': contrato_visivel,
         'contrato_editavel': contrato_editavel,
+        'contrato_pendente_revisao': contrato_pendente_revisao,
+        'contrato_pendente_aprovacao_locador': contrato_pendente_aprovacao_locador,
     }
     return render(request, 'chat/conversa.html', context)

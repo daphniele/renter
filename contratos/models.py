@@ -10,9 +10,9 @@ class ContratoLocacao(models.Model):
 
     class StatusContrato(models.TextChoices):
         RASCUNHO = 'RASCUNHO', 'Rascunho'
-        ALTERACOES_SOLICITADAS = 'ALTERACOES_SOLICITADAS', 'Alteracoes solicitadas'
+        ALTERACOES_SOLICITADAS = 'ALTERACOES_SOLICITADAS', 'Alterações solicitadas'
         PENDENTE_ASSINATURA = 'PENDENTE_ASSINATURA', 'Pendente de assinatura'
-        APROVADO_LOCATARIO = 'APROVADO_LOCATARIO', 'Aprovado pelo locatario'
+        APROVADO_LOCATARIO = 'APROVADO_LOCATARIO', 'Aprovado pelo locatário'
         ATIVO = 'ATIVO', 'Ativo'
         ENCERRADO = 'ENCERRADO', 'Encerrado'
         CANCELADO = 'CANCELADO', 'Cancelado'
@@ -260,8 +260,8 @@ class ContratoLocacao(models.Model):
   
 
     class Meta:
-        verbose_name = 'contrato de locacao'
-        verbose_name_plural = 'contratos de locacao'
+        verbose_name = 'contrato de locação'
+        verbose_name_plural = 'contratos de locação'
         ordering = ['-criado_em']
     
 

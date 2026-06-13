@@ -37,3 +37,7 @@ def index(request):
         'filtros_aplicados': filtros_aplicados,
     }
     return render(request, 'siterenter/index.html', context)
+
+
+def institucional(request):
+    return render(request, 'siterenter/institucional.html')

@@ -238,7 +238,7 @@ class CadastroImovelTests(TestCase):
         self.assertContains(response, 'id="mapa-localizacao-imovel"')
         self.assertContains(response, 'https://www.google.com/maps?q=')
         self.assertContains(response, 'output=embed')
-        self.assertContains(response, 'Chapeco')
+        self.assertContains(response, 'Chapecó')
         self.assertContains(response, 'atualizarMapa')
 
     def test_proprietario_visualiza_detalhes_do_proprio_imovel(self):
@@ -269,7 +269,7 @@ class CadastroImovelTests(TestCase):
         self.assertEqual(response.context['imovel'], imovel)
         self.assertContains(response, 'Cobertura com area gourmet')
         self.assertContains(response, 'Rua Central, 200')
-        self.assertContains(response, 'Disponivel')
+        self.assertContains(response, 'Disponível')
 
     def test_proprietario_pode_editar_o_proprio_imovel(self):
         imovel = Imovel.objects.create(
