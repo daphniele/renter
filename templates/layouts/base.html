@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="{% static 'css/app.css' %}?v=carousel-20260613" rel="stylesheet"/>
+<link href="{% static 'css/app.css' %}?v=responsive-20260615" rel="stylesheet"/>
 
 <title>{% block title %}Renter - Alugue direto com o proprietário{% endblock %}</title>
 {% block extra_head %}{% endblock %}
@@ -25,7 +25,7 @@
 
 <!-- CONTEÚDO -->
 {% if messages %}
-<div class="fixed right-4 top-24 z-[60] flex w-[min(26rem,calc(100%-2rem))] flex-col gap-3">
+<div data-toast-container class="fixed right-4 top-24 z-[60] flex w-[min(26rem,calc(100%-2rem))] flex-col gap-3 transition-all duration-300">
     {% for message in messages %}
     <div class="rounded-2xl border border-outline-variant/40 bg-white/95 px-5 py-4 shadow-xl backdrop-blur">
         <p class="text-sm font-semibold text-primary">{{ message }}</p>
@@ -41,6 +41,22 @@
 {% block footer %}
     {% include 'includes/_rodape.html' %}
 {% endblock %}
+
+{% if messages %}
+<script>
+    window.setTimeout(function () {
+        var toast = document.querySelector('[data-toast-container]');
+        if (!toast) {
+            return;
+        }
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-0.75rem)';
+        window.setTimeout(function () {
+            toast.remove();
+        }, 300);
+    }, 4000);
+</script>
+{% endif %}
 
 </body>
 </html>

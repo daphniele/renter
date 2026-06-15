@@ -5,9 +5,12 @@ from uuid import uuid4
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.urls import reverse
+from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 from chat.models import Conversa, Mensagem
 from imoveis.models import Imovel
@@ -75,13 +78,42 @@ def _rascunho_da_conversa(conversa):
 
 
 def _contratos_do_usuario(usuario):
-    return ContratoLocacao.objects.select_related('imovel', 'proprietario', 'locatario').filter(proprietario=usuario)
+    return ContratoLocacao.objects.select_related(
+        'imovel', 'proprietario', 'locatario', 'termino_solicitado_por', 'termino_aprovado_por',
+    ).filter(proprietario=usuario)
 
 
 def _contratos_visiveis_ao_usuario(usuario):
-    return ContratoLocacao.objects.select_related('imovel', 'proprietario', 'locatario').filter(locatario=usuario).exclude(
+    return ContratoLocacao.objects.select_related(
+        'imovel', 'proprietario', 'locatario', 'termino_solicitado_por', 'termino_aprovado_por',
+    ).filter(locatario=usuario).exclude(
         status=ContratoLocacao.StatusContrato.RASCUNHO,
     )
+
+
+def _contratos_das_partes(usuario):
+    return ContratoLocacao.objects.filter(Q(proprietario=usuario) | Q(locatario=usuario))
+
+
+def _contexto_termino(contrato, usuario):
+    contrato_ativo = contrato.status == ContratoLocacao.StatusContrato.ATIVO
+    return {
+        'pode_solicitar_termino': contrato_ativo and not contrato.termino_solicitado_por_id,
+        'pode_aprovar_termino': (
+            contrato_ativo
+            and contrato.termino_solicitado_por_id
+            and contrato.termino_solicitado_por_id != usuario.id
+        ),
+        'termino_solicitado_pelo_usuario': (
+            contrato_ativo and contrato.termino_solicitado_por_id == usuario.id
+        ),
+    }
+
+
+def _redirecionar_para_contrato(contrato, usuario):
+    if usuario == contrato.proprietario:
+        return redirect('contratos:editar', contrato_id=contrato.id)
+    return redirect('contratos:revisar', contrato_id=contrato.id)
 
 
 def _conversa_do_contrato(contrato):
@@ -208,7 +240,7 @@ def editar(request, contrato_id):
     else:
         form = ContratoLocacaoForm(instance=contrato, disabled=not pode_editar)
 
-    return render(request, 'contratos/editar.html', {
+    context = {
         'contrato': contrato,
         'conversa': conversa,
         'form': form,
@@ -220,7 +252,9 @@ def editar(request, contrato_id):
             if contrato.status == ContratoLocacao.StatusContrato.ALTERACOES_SOLICITADAS
             else 'Publicar para revisao'
         ),
-    })
+    }
+    context.update(_contexto_termino(contrato, request.user))
+    return render(request, 'contratos/editar.html', context)
 
 
 @login_required
@@ -229,12 +263,14 @@ def revisar(request, contrato_id):
     conversa = _conversa_do_contrato(contrato)
     form = ContratoLocacaoForm(instance=contrato, disabled=True)
 
-    return render(request, 'contratos/editar.html', {
+    context = {
         'contrato': contrato,
         'conversa': conversa,
         'form': form,
         'pode_revisar': contrato.status == ContratoLocacao.StatusContrato.PENDENTE_ASSINATURA,
-    })
+    }
+    context.update(_contexto_termino(contrato, request.user))
+    return render(request, 'contratos/editar.html', context)
 
 
 @login_required
@@ -320,3 +356,89 @@ def aprovar_proprietario(request, contrato_id):
 
     messages.success(request, 'Contrato aprovado pelas duas partes. Imovel marcado como locado.')
     return redirect('contratos:editar', contrato_id=contrato.id)
+
+
+@login_required
+@require_POST
+def solicitar_termino(request, contrato_id):
+    with transaction.atomic():
+        contrato = get_object_or_404(
+            _contratos_das_partes(request.user).select_for_update(),
+            pk=contrato_id,
+        )
+
+        if contrato.status != ContratoLocacao.StatusContrato.ATIVO:
+            messages.error(request, 'Somente contratos ativos podem ter o termino solicitado.')
+            return _redirecionar_para_contrato(contrato, request.user)
+
+        if contrato.termino_solicitado_por_id:
+            messages.info(request, 'Ja existe uma solicitacao de termino aguardando aprovacao.')
+            return _redirecionar_para_contrato(contrato, request.user)
+
+        contrato.termino_solicitado_por = request.user
+        contrato.termino_solicitado_em = timezone.now()
+        contrato.save(update_fields=['termino_solicitado_por', 'termino_solicitado_em', 'atualizado_em'])
+
+        conversa = _conversa_do_contrato(contrato)
+        if conversa:
+            _registrar_mensagem_contrato(
+                conversa,
+                request.user,
+                f'{_nome_usuario(request.user)} solicitou o termino da locacao do contrato '
+                f'{contrato.numero_contrato}. Aguardando aprovacao da outra parte.',
+            )
+
+    messages.success(request, 'Solicitacao de termino enviada. A outra parte precisa aprovar.')
+    return _redirecionar_para_contrato(contrato, request.user)
+
+
+@login_required
+@require_POST
+def aprovar_termino(request, contrato_id):
+    with transaction.atomic():
+        contrato = get_object_or_404(
+            _contratos_das_partes(request.user).select_for_update(),
+            pk=contrato_id,
+        )
+
+        if contrato.status != ContratoLocacao.StatusContrato.ATIVO:
+            messages.error(request, 'Este contrato nao esta ativo.')
+            return _redirecionar_para_contrato(contrato, request.user)
+
+        if not contrato.termino_solicitado_por_id:
+            messages.error(request, 'Nao existe solicitacao de termino para aprovar.')
+            return _redirecionar_para_contrato(contrato, request.user)
+
+        if contrato.termino_solicitado_por_id == request.user.id:
+            messages.error(request, 'A solicitacao precisa ser aprovada pela outra parte do contrato.')
+            return _redirecionar_para_contrato(contrato, request.user)
+
+        agora = timezone.now()
+        contrato.status = ContratoLocacao.StatusContrato.ENCERRADO
+        contrato.encerrado_em = agora
+        contrato.termino_aprovado_por = request.user
+        contrato.termino_aprovado_em = agora
+        contrato.save(update_fields=[
+            'status', 'encerrado_em', 'termino_aprovado_por', 'termino_aprovado_em', 'atualizado_em',
+        ])
+
+        imovel = Imovel.objects.select_for_update().get(pk=contrato.imovel_id)
+        existe_outro_contrato_ativo = ContratoLocacao.objects.filter(
+            imovel=imovel,
+            status=ContratoLocacao.StatusContrato.ATIVO,
+        ).exclude(pk=contrato.pk).exists()
+        if not existe_outro_contrato_ativo:
+            imovel.status = Imovel.StatusImovel.DISPONIVEL
+            imovel.save(update_fields=['status', 'atualizado_em'])
+
+        conversa = _conversa_do_contrato(contrato)
+        if conversa:
+            _registrar_mensagem_contrato(
+                conversa,
+                request.user,
+                f'Termino da locacao do contrato {contrato.numero_contrato} aprovado por '
+                f'{_nome_usuario(request.user)}. O contrato foi encerrado.',
+            )
+
+    messages.success(request, 'Termino aprovado. O contrato foi encerrado.')
+    return _redirecionar_para_contrato(contrato, request.user)

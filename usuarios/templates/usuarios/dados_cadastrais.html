@@ -1,0 +1,87 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Dados Cadastrais | Renter{% endblock %}
+
+{% block conteudo %}
+<main class="px-6 pb-20 pt-32">
+    <section class="mx-auto max-w-4xl">
+        <a href="{% url 'usuarios:minha_conta' %}" class="inline-flex items-center gap-2 rounded-full bg-surface-container-high px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-primary transition hover:bg-primary-fixed">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Minha conta
+        </a>
+
+        <div class="mt-6 overflow-hidden rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest shadow-sm">
+            <header class="bg-gradient-to-br from-primary to-primary-container px-8 py-10 text-white md:px-10">
+                <p class="text-sm font-bold uppercase tracking-[0.24em] text-primary-fixed">Dados cadastrais</p>
+                <h1 class="mt-4 font-headline text-3xl font-extrabold tracking-tight md:text-4xl">Complete suas informações</h1>
+                <p class="mt-4 max-w-2xl text-sm leading-7 text-primary-fixed">
+                    Esses dados ajudam a validar etapas importantes, como aprovação de contratos e solicitações entre locador e locatário.
+                </p>
+            </header>
+
+            <form method="post" class="space-y-6 p-8 md:p-10">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="rounded-[1.25rem] border border-error/20 bg-error-container px-4 py-3 text-sm font-semibold text-on-error-container">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="grid gap-5 md:grid-cols-2">
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ form.nome_completo.label }}</span>
+                        {{ form.nome_completo }}
+                        <span class="mt-2 block text-sm text-error">{{ form.nome_completo.errors }}</span>
+                    </label>
+
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ form.email.label }}</span>
+                        {{ form.email }}
+                        <span class="mt-2 block text-sm text-error">{{ form.email.errors }}</span>
+                    </label>
+
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ form.cpf.label }}</span>
+                        {{ form.cpf }}
+                        <span class="mt-2 block text-sm text-error">{{ form.cpf.errors }}</span>
+                    </label>
+
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ form.data_nascimento.label }}</span>
+                        {{ form.data_nascimento }}
+                        <span class="mt-2 block text-sm text-error">{{ form.data_nascimento.errors }}</span>
+                    </label>
+
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ form.telefone.label }}</span>
+                        {{ form.telefone }}
+                        <span class="mt-2 block text-sm text-error">{{ form.telefone.errors }}</span>
+                    </label>
+
+                    <label class="block">
+                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ form.endereco_atual.label }}</span>
+                        {{ form.endereco_atual }}
+                        <span class="mt-2 block text-sm text-error">{{ form.endereco_atual.errors }}</span>
+                    </label>
+                </div>
+
+                <div class="rounded-[1.25rem] bg-surface-container-low px-4 py-3">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Tipo de conta</p>
+                    <p class="mt-1 font-semibold text-primary">{{ request.user.get_tipo_conta_display }}</p>
+                </div>
+
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <a href="{% url 'usuarios:minha_conta' %}" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-on-surface-variant transition hover:bg-surface-container-low">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container">
+                        <span class="material-symbols-outlined text-lg">save</span>
+                        Salvar dados
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}

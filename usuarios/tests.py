@@ -1,7 +1,11 @@
+from datetime import timedelta
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
+from contratos.models import ContratoLocacao
 from imoveis.models import Imovel
 
 
@@ -236,3 +240,156 @@ class AutenticacaoFlowTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Nenhum anúncio ainda')
         self.assertContains(response, reverse('cadastroimoveis'))
+
+    def test_dashboard_mostra_card_para_completar_dados_cadastrais(self):
+        usuario = self.UserModel.objects.create_user(
+            email='dados-card@example.com',
+            password='SenhaForte123!',
+            nome_completo='Daniel Dados',
+        )
+        self.client.force_login(usuario)
+
+        response = self.client.get(reverse('usuarios:minha_conta'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Cadastro incompleto')
+        self.assertContains(response, 'Completar dados')
+        self.assertContains(response, reverse('usuarios:dados_cadastrais'))
+        self.assertNotContains(response, 'name="acao" value="atualizar_dados"')
+
+    def test_tela_de_dados_cadastrais_atualiza_usuario(self):
+        usuario = self.UserModel.objects.create_user(
+            email='dados-form@example.com',
+            password='SenhaForte123!',
+            nome_completo='Fernanda Form',
+        )
+        self.client.force_login(usuario)
+
+        response = self.client.get(reverse('usuarios:dados_cadastrais'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Complete suas informações')
+        self.assertContains(response, 'Salvar dados')
+
+        response = self.client.post(
+            reverse('usuarios:dados_cadastrais'),
+            {
+                'nome_completo': 'Fernanda Completa',
+                'email': 'fernanda-completa@example.com',
+                'cpf': '123.456.789-09',
+                'data_nascimento': '1992-04-20',
+                'telefone': '(91) 99999-0000',
+                'endereco_atual': 'Rua Nova, 123',
+            },
+        )
+
+        usuario.refresh_from_db()
+        self.assertRedirects(response, reverse('usuarios:minha_conta'))
+        self.assertEqual(usuario.nome_completo, 'Fernanda Completa')
+        self.assertEqual(usuario.email, 'fernanda-completa@example.com')
+        self.assertEqual(usuario.cpf, '123.456.789-09')
+
+    def test_dashboard_do_proprietario_lista_contratos_ativos_com_botao_de_termino(self):
+        proprietario = self.UserModel.objects.create_user(
+            email='locador-contrato@example.com',
+            password='SenhaForte123!',
+            nome_completo='Laura Locadora',
+            tipo_conta=self.UserModel.TipoConta.PROPRIETARIO,
+        )
+        locatario = self.UserModel.objects.create_user(
+            email='locatario-contrato@example.com',
+            password='SenhaForte123!',
+            nome_completo='Luis Locatario',
+        )
+        outro_proprietario = self.UserModel.objects.create_user(
+            email='outro-locador-contrato@example.com',
+            password='SenhaForte123!',
+            nome_completo='Olivia Outro',
+            tipo_conta=self.UserModel.TipoConta.PROPRIETARIO,
+        )
+        imovel = Imovel.objects.create(
+            proprietario=proprietario,
+            titulo='Apartamento com contrato ativo',
+            descricao='Contrato deve aparecer no painel do locador.',
+            tipo_imovel=Imovel.TipoImovel.APARTAMENTO,
+            aluguel_mensal='2500.00',
+            area_m2=70,
+            quartos=2,
+            banheiros=2,
+            endereco_completo='Rua Contrato, 100',
+            bairro=Imovel.Bairro.CENTRO,
+            status=Imovel.StatusImovel.LOCADO,
+        )
+        outro_imovel = Imovel.objects.create(
+            proprietario=outro_proprietario,
+            titulo='Contrato de outro locador',
+            descricao='Nao deve aparecer.',
+            tipo_imovel=Imovel.TipoImovel.CASA,
+            aluguel_mensal='1800.00',
+            area_m2=80,
+            quartos=2,
+            banheiros=1,
+            endereco_completo='Rua Outro Contrato, 200',
+            bairro=Imovel.Bairro.EFAPI,
+            status=Imovel.StatusImovel.LOCADO,
+        )
+        hoje = timezone.localdate()
+        contrato = ContratoLocacao.objects.create(
+            imovel=imovel,
+            proprietario=proprietario,
+            locatario=locatario,
+            numero_contrato='RT-TEST-LOCADOR',
+            status=ContratoLocacao.StatusContrato.ATIVO,
+            proprietario_nome_snapshot=proprietario.nome_completo,
+            proprietario_email_snapshot=proprietario.email,
+            locatario_nome_snapshot=locatario.nome_completo,
+            locatario_email_snapshot=locatario.email,
+            endereco_imovel_snapshot=imovel.endereco_completo,
+            titulo_imovel_snapshot=imovel.titulo,
+            data_inicio=hoje,
+            data_fim=hoje + timedelta(days=365),
+            assinado_em=timezone.now(),
+            valor_aluguel='2500.00',
+            valor_condominio='300.00',
+            valor_iptu='120.00',
+            dia_vencimento=5,
+            multa_atraso_percentual='2.00',
+            juros_dia_percentual='0.033',
+            tipo_garantia=ContratoLocacao.TipoGarantia.SEGURO_FIANCA,
+            frequencia_reajuste_meses=12,
+            indice_reajuste=ContratoLocacao.IndiceReajuste.IGPM,
+        )
+        ContratoLocacao.objects.create(
+            imovel=outro_imovel,
+            proprietario=outro_proprietario,
+            locatario=locatario,
+            numero_contrato='RT-TEST-OUTRO',
+            status=ContratoLocacao.StatusContrato.ATIVO,
+            proprietario_nome_snapshot=outro_proprietario.nome_completo,
+            proprietario_email_snapshot=outro_proprietario.email,
+            locatario_nome_snapshot=locatario.nome_completo,
+            locatario_email_snapshot=locatario.email,
+            endereco_imovel_snapshot=outro_imovel.endereco_completo,
+            titulo_imovel_snapshot=outro_imovel.titulo,
+            data_inicio=hoje,
+            data_fim=hoje + timedelta(days=365),
+            assinado_em=timezone.now(),
+            valor_aluguel='1800.00',
+            dia_vencimento=5,
+            multa_atraso_percentual='2.00',
+            juros_dia_percentual='0.033',
+            tipo_garantia=ContratoLocacao.TipoGarantia.SEGURO_FIANCA,
+            frequencia_reajuste_meses=12,
+            indice_reajuste=ContratoLocacao.IndiceReajuste.IGPM,
+        )
+
+        self.client.force_login(proprietario)
+        response = self.client.get(reverse('usuarios:minha_conta'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Contratos ativos')
+        self.assertContains(response, 'Apartamento com contrato ativo')
+        self.assertContains(response, 'Locatário: Luis Locatario')
+        self.assertContains(response, reverse('contratos:editar', args=[contrato.id]))
+        self.assertContains(response, reverse('contratos:solicitar_termino', args=[contrato.id]))
+        self.assertContains(response, 'Solicitar término')
+        self.assertNotContains(response, 'Contrato de outro locador')

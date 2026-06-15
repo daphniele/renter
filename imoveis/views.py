@@ -6,7 +6,7 @@ from usuarios.decorators import proprietario_required
 
 from chat.models import Conversa, Mensagem
 
-from .cloudinary_utils import cloudinary_configurado
+# from .cloudinary_utils import cloudinary_configurado
 from .forms import ImovelForm
 from .models import Imovel, ImovelFoto, InteresseImovel
 
@@ -79,11 +79,11 @@ def cadastroimoveis(request):
         for erro in _validar_documento(documento):
             form.add_error(None, erro)
 
-        if (arquivos or documento) and not cloudinary_configurado():
-            form.add_error(
-                None,
-                'Configure CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY e CLOUDINARY_API_SECRET para enviar arquivos.',
-            )
+        # if (arquivos or documento) and not cloudinary_configurado():
+        #     form.add_error(
+        #         None,
+        #         'Configure CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY e CLOUDINARY_API_SECRET para enviar arquivos.',
+        #     )
 
     if request.method == 'POST' and form.is_valid():
         imovel = form.save(commit=False)
@@ -191,11 +191,11 @@ def editarimovel(request, imovel_id):
         for erro in _validar_documento(documento):
             form.add_error(None, erro)
 
-        if (arquivos or documento) and not cloudinary_configurado():
-            form.add_error(
-                None,
-                'Configure CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY e CLOUDINARY_API_SECRET para enviar arquivos.',
-            )
+        # if (arquivos or documento) and not cloudinary_configurado():
+        #     form.add_error(
+        #         None,
+        #         'Configure CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY e CLOUDINARY_API_SECRET para enviar arquivos.',
+        #     )
 
     if request.method == 'POST' and form.is_valid():
         imovel = form.save(commit=False)

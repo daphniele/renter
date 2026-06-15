@@ -39,77 +39,41 @@
             </div>
         </div>
 
-        <div class="mt-8 grid gap-6 {% if not request.user.eh_proprietario %}lg:grid-cols-[0.9fr_1.1fr]{% endif %}">
+        <div class="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
             <section class="rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm md:p-10">
                 <div class="flex items-center gap-3">
                     <span class="material-symbols-outlined rounded-full bg-primary-fixed p-3 text-primary">manage_accounts</span>
                     <div>
                         <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Dados pessoais</p>
-                        <h2 class="mt-2 font-headline text-2xl font-bold text-primary">Atualizar cadastro</h2>
+                        <h2 class="mt-2 font-headline text-2xl font-bold text-primary">Cadastro do usuário</h2>
                     </div>
                 </div>
 
-                <form method="post" class="mt-6 space-y-5">
-                    {% csrf_token %}
-                    <input type="hidden" name="acao" value="atualizar_dados">
-
-                    {% if dados_pessoais_form.non_field_errors %}
-                    <div class="rounded-[1.25rem] border border-error/20 bg-error-container px-4 py-3 text-sm font-semibold text-on-error-container">
-                        {{ dados_pessoais_form.non_field_errors }}
+                <div class="mt-6 rounded-[1.5rem] bg-surface-container-low p-5">
+                    {% if cadastro_completo %}
+                    <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Cadastro completo</p>
+                    <p class="mt-3 text-sm leading-7 text-on-surface-variant">
+                        Seus dados essenciais estão preenchidos. Você pode revisá-los quando precisar.
+                    </p>
+                    {% else %}
+                    <p class="text-sm font-bold uppercase tracking-[0.18em] text-secondary">Cadastro incompleto</p>
+                    <p class="mt-3 text-sm leading-7 text-on-surface-variant">
+                        Complete seus dados para liberar etapas sensíveis da plataforma, como aprovação e encerramento de contratos.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        {% for campo in campos_pendentes_cadastro %}
+                        <span class="rounded-full bg-white px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{{ campo }}</span>
+                        {% endfor %}
                     </div>
                     {% endif %}
+                </div>
 
-                    <div class="grid gap-5 md:grid-cols-2">
-                    <label class="block">
-                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ dados_pessoais_form.nome_completo.label }}</span>
-                        {{ dados_pessoais_form.nome_completo }}
-                        <span class="mt-2 block text-sm text-error">{{ dados_pessoais_form.nome_completo.errors }}</span>
-                    </label>
-
-                    <label class="block">
-                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ dados_pessoais_form.email.label }}</span>
-                        {{ dados_pessoais_form.email }}
-                        <span class="mt-2 block text-sm text-error">{{ dados_pessoais_form.email.errors }}</span>
-                    </label>
-
-                    <label class="block">
-                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ dados_pessoais_form.cpf.label }}</span>
-                        {{ dados_pessoais_form.cpf }}
-                        <span class="mt-2 block text-sm text-error">{{ dados_pessoais_form.cpf.errors }}</span>
-                    </label>
-
-                    <label class="block">
-                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ dados_pessoais_form.data_nascimento.label }}</span>
-                        {{ dados_pessoais_form.data_nascimento }}
-                        <span class="mt-2 block text-sm text-error">{{ dados_pessoais_form.data_nascimento.errors }}</span>
-                    </label>
-
-                    <label class="block">
-                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ dados_pessoais_form.telefone.label }}</span>
-                        {{ dados_pessoais_form.telefone }}
-                        <span class="mt-2 block text-sm text-error">{{ dados_pessoais_form.telefone.errors }}</span>
-                    </label>
-
-                    <label class="block">
-                        <span class="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-outline">{{ dados_pessoais_form.endereco_atual.label }}</span>
-                        {{ dados_pessoais_form.endereco_atual }}
-                        <span class="mt-2 block text-sm text-error">{{ dados_pessoais_form.endereco_atual.errors }}</span>
-                    </label>
-                    </div>
-
-                    <div class="rounded-[1.25rem] bg-surface-container-low px-4 py-3">
-                        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-secondary">Tipo de conta</p>
-                        <p class="mt-1 font-semibold text-primary">{{ request.user.get_tipo_conta_display }}</p>
-                    </div>
-
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container">
-                        <span class="material-symbols-outlined text-lg">save</span>
-                        Salvar dados
-                    </button>
-                </form>
+                <a href="{% url 'usuarios:dados_cadastrais' %}" class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container">
+                    <span class="material-symbols-outlined text-lg">{% if cadastro_completo %}edit{% else %}assignment{% endif %}</span>
+                    {% if cadastro_completo %}Editar dados{% else %}Completar dados{% endif %}
+                </a>
             </section>
 
-            {% if not request.user.eh_proprietario %}
             <section class="rounded-[2rem] border border-outline-variant/40 bg-surface-container-lowest p-8 shadow-sm md:p-10">
                 <div class="flex items-center gap-3">
                     <span class="material-symbols-outlined rounded-full bg-secondary-container p-3 text-secondary">contract</span>
@@ -128,6 +92,11 @@
                                 <p class="text-xs font-bold uppercase tracking-[0.18em] text-secondary">{{ contrato.numero_contrato }}</p>
                                 <h3 class="mt-2 font-headline text-xl font-bold text-primary">{{ contrato.titulo_imovel_snapshot }}</h3>
                                 <p class="mt-2 text-sm leading-6 text-on-surface-variant">{{ contrato.endereco_imovel_snapshot }}</p>
+                                {% if request.user.eh_proprietario %}
+                                <p class="mt-2 text-sm font-semibold text-on-surface-variant">Locatário: {{ contrato.locatario.nome_completo|default:contrato.locatario.email }}</p>
+                                {% else %}
+                                <p class="mt-2 text-sm font-semibold text-on-surface-variant">Locador: {{ contrato.proprietario.nome_completo|default:contrato.proprietario.email }}</p>
+                                {% endif %}
                             </div>
                             <span class="inline-flex w-fit rounded-full bg-secondary-container px-4 py-2 text-xs font-bold text-on-secondary-container">
                                 {{ contrato.get_status_display }}
@@ -149,10 +118,39 @@
                             </div>
                         </div>
 
-                        <a href="{% url 'contratos:revisar' contrato.id %}" class="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container">
-                            <span class="material-symbols-outlined text-lg">description</span>
-                            Ver contrato
-                        </a>
+                        {% if contrato.termino_solicitado_por %}
+                        <div class="mt-5 rounded-[1.25rem] bg-white px-4 py-3 text-sm leading-6 text-on-surface-variant">
+                            {% if contrato.termino_solicitado_por == request.user %}
+                            Você solicitou o término em {{ contrato.termino_solicitado_em|date:"d/m/Y H:i" }}. Aguarde a aprovação da outra parte.
+                            {% else %}
+                            {{ contrato.termino_solicitado_por.nome_completo|default:contrato.termino_solicitado_por.email }} solicitou o término em {{ contrato.termino_solicitado_em|date:"d/m/Y H:i" }}.
+                            {% endif %}
+                        </div>
+                        {% endif %}
+
+                        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                            <a href="{% if request.user.eh_proprietario %}{% url 'contratos:editar' contrato.id %}{% else %}{% url 'contratos:revisar' contrato.id %}{% endif %}" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-primary-container">
+                                <span class="material-symbols-outlined text-lg">description</span>
+                                Ver contrato
+                            </a>
+                            {% if not contrato.termino_solicitado_por %}
+                            <form method="post" action="{% url 'contratos:solicitar_termino' contrato.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-error px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-red-700">
+                                    <span class="material-symbols-outlined text-lg">exit_to_app</span>
+                                    Solicitar término
+                                </button>
+                            </form>
+                            {% elif contrato.termino_solicitado_por != request.user %}
+                            <form method="post" action="{% url 'contratos:aprovar_termino' contrato.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-on-secondary-container sm:w-auto">
+                                    <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Aprovar término
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
                     </article>
                     {% endfor %}
                 </div>
@@ -166,7 +164,6 @@
                 </div>
                 {% endif %}
             </section>
-            {% endif %}
         </div>
 
         {% if request.user.eh_proprietario %}

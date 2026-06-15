@@ -1,7 +1,8 @@
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
-from cloudinary.models import CloudinaryField
+# from cloudinary.models import CloudinaryField
+from django.db import models
 
 
 class Imovel(models.Model):
@@ -129,10 +130,17 @@ class Imovel(models.Model):
     varanda = models.BooleanField(default=False)
     endereco_completo = models.CharField('endereco completo', max_length=255)
     bairro = models.CharField(max_length=30, choices=Bairro.choices)
-    documento_propriedade = CloudinaryField(
+    # documento_propriedade = CloudinaryField(
+    #     'documento de propriedade',
+    #     resource_type='raw',
+    #     folder='renter/documentos',
+    #     blank=True,
+    #     null=True,
+    # )
+
+    documento_propriedade = models.FileField(
         'documento de propriedade',
-        resource_type='raw',
-        folder='renter/documentos',
+        upload_to='documentos/',
         blank=True,
         null=True,
     )
@@ -170,7 +178,8 @@ class ImovelFoto(models.Model):
         related_name='fotos',
         verbose_name='imovel',
     )
-    imagem = CloudinaryField('imagem', resource_type='image', folder='renter/imoveis')
+    # imagem = CloudinaryField('imagem', resource_type='image', folder='renter/imoveis')
+    imagem = models.ImageField('imagem',upload_to='imoveis/',)
     ordem = models.PositiveSmallIntegerField(default=0)
     criada_em = models.DateTimeField(auto_now_add=True)
 

@@ -155,12 +155,10 @@ def _get_postgres_database():
 
 
 DATABASES = {
-    'default': _get_postgres_database(),
-    'mongodb': {
-        'ENGINE': 'djongo',
-        'NAME': os.getenv('DB_NAME', 'renter_db'),
-        'CLIENT': _get_mongo_client_options(),
-    },
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
 }
 
 AUTH_USER_MODEL = 'usuarios.Usuario'
@@ -211,29 +209,36 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/3.1/howto/static-files/
 
 STATIC_URL = '/static/'
+
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
 STATICFILES_DIRS =  [
     os.path.join(BASE_DIR, 'static')
 ]
 
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-CLOUDINARY_CLOUD_NAME = os.getenv('CLOUDINARY_CLOUD_NAME', '')
-CLOUDINARY_API_KEY = os.getenv('CLOUDINARY_API_KEY', '')
-CLOUDINARY_API_SECRET = os.getenv('CLOUDINARY_API_SECRET', '')
-CLOUDINARY_URL = os.getenv('CLOUDINARY_URL', '')
 
-if CLOUDINARY_URL:
-    cloudinary.config(cloudinary_url=CLOUDINARY_URL, secure=True)
-elif CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET:
-    cloudinary.config(
-        cloud_name=CLOUDINARY_CLOUD_NAME,
-        api_key=CLOUDINARY_API_KEY,
-        api_secret=CLOUDINARY_API_SECRET,
-        secure=True,
-    )
+# CLOUDINARY_CLOUD_NAME = os.getenv('CLOUDINARY_CLOUD_NAME', '')
+# CLOUDINARY_API_KEY = os.getenv('CLOUDINARY_API_KEY', '')
+# CLOUDINARY_API_SECRET = os.getenv('CLOUDINARY_API_SECRET', '')
+# CLOUDINARY_URL = os.getenv('CLOUDINARY_URL', '')
 
-CLOUDINARY_CONFIGURED = bool(
-    CLOUDINARY_URL or (
-        CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET
-    )
-)
+# if CLOUDINARY_URL:
+#     cloudinary.config(cloudinary_url=CLOUDINARY_URL, secure=True)
+# elif CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET:
+#     cloudinary.config(
+#         cloud_name=CLOUDINARY_CLOUD_NAME,
+#         api_key=CLOUDINARY_API_KEY,
+#         api_secret=CLOUDINARY_API_SECRET,
+#         secure=True,
+#     )
+
+# CLOUDINARY_CONFIGURED = bool(
+#     CLOUDINARY_URL or (
+#         CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET
+#     )
+# )

@@ -118,6 +118,36 @@ class ContratoLocacao(models.Model):
         null=True,
     )
 
+    termino_solicitado_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name='terminos_de_contrato_solicitados',
+        verbose_name='termino solicitado por',
+        blank=True,
+        null=True,
+    )
+
+    termino_solicitado_em = models.DateTimeField(
+        'termino solicitado em',
+        blank=True,
+        null=True,
+    )
+
+    termino_aprovado_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        related_name='terminos_de_contrato_aprovados',
+        verbose_name='termino aprovado por',
+        blank=True,
+        null=True,
+    )
+
+    termino_aprovado_em = models.DateTimeField(
+        'termino aprovado em',
+        blank=True,
+        null=True,
+    )
+
     # valores (não retirados dos dados imóvel porque podem ser negociados)
 
     valor_aluguel = models.DecimalField(

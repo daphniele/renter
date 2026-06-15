@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from chat.models import Conversa, Mensagem
 from imoveis.models import Imovel
@@ -71,6 +72,15 @@ class ContratoPorConversaTests(TestCase):
             'indice_reajuste': contrato.indice_reajuste,
             'observacoes': contrato.observacoes,
         }
+
+    def _criar_contrato_ativo(self):
+        contrato = self._criar_rascunho()
+        contrato.status = ContratoLocacao.StatusContrato.ATIVO
+        contrato.assinado_em = timezone.now()
+        contrato.save(update_fields=['status', 'assinado_em', 'atualizado_em'])
+        self.imovel.status = Imovel.StatusImovel.LOCADO
+        self.imovel.save(update_fields=['status', 'atualizado_em'])
+        return contrato
 
     def test_proprietario_inicia_rascunho_de_contrato_pelo_chat(self):
         self.client.force_login(self.proprietario)
@@ -259,3 +269,69 @@ class ContratoPorConversaTests(TestCase):
 
         response = self.client.get(reverse('imovelpublico', args=[self.imovel.id]))
         self.assertEqual(response.status_code, 404)
+
+    def test_botao_de_solicitar_termino_aparece_para_locador_e_locatario(self):
+        contrato = self._criar_contrato_ativo()
+
+        response = self.client.get(reverse('contratos:editar', args=[contrato.id]))
+        self.assertContains(response, 'Solicitar término')
+        self.assertContains(response, reverse('contratos:solicitar_termino', args=[contrato.id]))
+
+        self.client.force_login(self.locatario)
+        response = self.client.get(reverse('contratos:revisar', args=[contrato.id]))
+        self.assertContains(response, 'Solicitar término')
+        self.assertContains(response, reverse('contratos:solicitar_termino', args=[contrato.id]))
+
+    def test_locador_solicita_termino_e_locatario_aprova(self):
+        contrato = self._criar_contrato_ativo()
+
+        response = self.client.post(reverse('contratos:solicitar_termino', args=[contrato.id]))
+        contrato.refresh_from_db()
+        self.assertRedirects(response, reverse('contratos:editar', args=[contrato.id]))
+        self.assertEqual(contrato.status, ContratoLocacao.StatusContrato.ATIVO)
+        self.assertEqual(contrato.termino_solicitado_por, self.proprietario)
+        self.assertIsNotNone(contrato.termino_solicitado_em)
+
+        self.client.force_login(self.locatario)
+        response = self.client.get(reverse('contratos:revisar', args=[contrato.id]))
+        self.assertContains(response, 'Aprovar término')
+
+        response = self.client.post(reverse('contratos:aprovar_termino', args=[contrato.id]))
+        contrato.refresh_from_db()
+        self.imovel.refresh_from_db()
+        self.assertRedirects(response, reverse('contratos:revisar', args=[contrato.id]))
+        self.assertEqual(contrato.status, ContratoLocacao.StatusContrato.ENCERRADO)
+        self.assertEqual(contrato.termino_aprovado_por, self.locatario)
+        self.assertIsNotNone(contrato.termino_aprovado_em)
+        self.assertIsNotNone(contrato.encerrado_em)
+        self.assertEqual(self.imovel.status, Imovel.StatusImovel.DISPONIVEL)
+        self.assertTrue(Mensagem.objects.filter(texto__contains='contrato foi encerrado').exists())
+
+    def test_locatario_solicita_termino_e_locador_aprova(self):
+        contrato = self._criar_contrato_ativo()
+        self.client.force_login(self.locatario)
+
+        response = self.client.post(reverse('contratos:solicitar_termino', args=[contrato.id]))
+        contrato.refresh_from_db()
+        self.assertRedirects(response, reverse('contratos:revisar', args=[contrato.id]))
+        self.assertEqual(contrato.termino_solicitado_por, self.locatario)
+
+        self.client.force_login(self.proprietario)
+        response = self.client.post(reverse('contratos:aprovar_termino', args=[contrato.id]))
+        contrato.refresh_from_db()
+        self.assertRedirects(response, reverse('contratos:editar', args=[contrato.id]))
+        self.assertEqual(contrato.status, ContratoLocacao.StatusContrato.ENCERRADO)
+        self.assertEqual(contrato.termino_aprovado_por, self.proprietario)
+
+    def test_solicitante_nao_pode_aprovar_o_proprio_pedido_de_termino(self):
+        contrato = self._criar_contrato_ativo()
+        self.client.post(reverse('contratos:solicitar_termino', args=[contrato.id]))
+
+        response = self.client.post(reverse('contratos:aprovar_termino', args=[contrato.id]))
+
+        contrato.refresh_from_db()
+        self.imovel.refresh_from_db()
+        self.assertRedirects(response, reverse('contratos:editar', args=[contrato.id]))
+        self.assertEqual(contrato.status, ContratoLocacao.StatusContrato.ATIVO)
+        self.assertIsNone(contrato.termino_aprovado_por)
+        self.assertEqual(self.imovel.status, Imovel.StatusImovel.LOCADO)
